@@ -253,5 +253,256 @@ window.QUESTOES = [
     pegadinha: "A banca explora o sentido literal de 'dívida'. O conceito é metafórico: atalho hoje, custo amanhã.",
     fonte: "autoral",
     dificuldade: "facil"
+  },
+
+  {
+    id: "TI-BD-001",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "Modelo relacional",
+    enunciado: "Em um modelo relacional, a chave estrangeira tem como função principal:",
+    alternativas: {
+      A: "Identificar unicamente cada linha da tabela",
+      B: "Estabelecer a integridade referencial entre tabelas",
+      C: "Criar automaticamente um índice clusterizado",
+      D: "Impedir a exclusão de qualquer registro da tabela",
+      E: "Definir a ordem física dos registros em disco"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Quem identifica unicamente cada linha é a chave primária.",
+      B: "Correta. A chave estrangeira referencia a chave primária de outra tabela e garante a integridade referencial.",
+      C: "Errada. A criação de índice é decisão separada; a FK não cria índice clusterizado automaticamente.",
+      D: "Errada. A restrição de exclusão depende da regra definida (RESTRICT, CASCADE, SET NULL).",
+      E: "Errada. A ordem física é assunto de índice/clusterização, não da FK."
+    },
+    pegadinha: "A banca troca chave primária por chave estrangeira. Primária identifica; estrangeira relaciona.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-BD-002",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "Normalização",
+    enunciado: "Uma tabela está na Terceira Forma Normal (3FN) quando:",
+    alternativas: {
+      A: "todos os atributos são atômicos",
+      B: "não há dependências parciais em relação à chave",
+      C: "não há dependências transitivas de atributos não chave em relação à chave",
+      D: "não possui chave estrangeira",
+      E: "todos os atributos são multivalorados"
+    },
+    correta: "C",
+    comentarios: {
+      A: "Errada. Atributos atômicos são requisito da 1FN.",
+      B: "Errada. Ausência de dependência parcial é requisito da 2FN.",
+      C: "Correta. A 3FN elimina dependências transitivas entre atributos não chave e a chave.",
+      D: "Errada. Chave estrangeira é normal no modelo relacional e não define a 3FN.",
+      E: "Errada. Atributos multivalorados violam a 1FN."
+    },
+    pegadinha: "1FN = atômico; 2FN = sem dependência parcial; 3FN = sem dependência transitiva. A banca embaralha as três.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-BD-003",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "SQL — junções",
+    enunciado: "Considere as tabelas A e B. O INNER JOIN entre elas retorna:",
+    alternativas: {
+      A: "todas as linhas de A, mesmo sem correspondência em B",
+      B: "todas as linhas de B, mesmo sem correspondência em A",
+      C: "apenas as linhas com correspondência nas duas tabelas",
+      D: "o produto cartesiano de A e B",
+      E: "a união de A e B, sem duplicatas"
+    },
+    correta: "C",
+    comentarios: {
+      A: "Errada. Esse é o comportamento do LEFT JOIN.",
+      B: "Errada. Esse é o comportamento do RIGHT JOIN.",
+      C: "Correta. O INNER JOIN mantém apenas as combinações em que a condição é satisfeita nas duas tabelas.",
+      D: "Errada. O produto cartesiano é o CROSS JOIN (ou JOIN sem condição).",
+      E: "Errada. União sem duplicatas é operação de conjunto (UNION), não junção."
+    },
+    pegadinha: "INNER x LEFT x RIGHT x CROSS. A banca descreve um e pede outro.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-BD-004",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "SQL — agregação",
+    enunciado: "Em SQL, a cláusula HAVING é utilizada para:",
+    alternativas: {
+      A: "filtrar linhas antes do agrupamento",
+      B: "filtrar grupos após o agrupamento",
+      C: "ordenar o resultado da consulta",
+      D: "limitar o número de linhas retornadas",
+      E: "renomear colunas no resultado"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O filtro de linhas antes do agrupamento é feito com WHERE.",
+      B: "Correta. HAVING aplica condições sobre os grupos formados pelo GROUP BY.",
+      C: "Errada. Ordenação é feita com ORDER BY.",
+      D: "Errada. Limitar linhas é papel de LIMIT/TOP/FETCH.",
+      E: "Errada. Renomear colunas é feito com AS (alias)."
+    },
+    pegadinha: "WHERE filtra linhas antes do GROUP BY; HAVING filtra grupos depois. A banca inverte.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-BD-005",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "SQL — subconsultas",
+    enunciado: "Uma subconsulta escalar é aquela que:",
+    alternativas: {
+      A: "retorna uma tabela com várias colunas",
+      B: "retorna um único valor",
+      C: "só pode ser utilizada na cláusula FROM",
+      D: "não pode ser utilizada com o operador IN",
+      E: "sempre retorna mais de uma linha"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Subconsulta de tabela retorna conjunto de linhas e colunas.",
+      B: "Correta. A subconsulta escalar retorna exatamente um valor (uma linha e uma coluna).",
+      C: "Errada. Pode aparecer em SELECT, WHERE, HAVING e FROM.",
+      D: "Errada. Subconsultas que retornam conjunto podem ser usadas com IN.",
+      E: "Errada. Se retornar mais de uma linha, deixa de ser escalar."
+    },
+    pegadinha: "Escalar = um valor. A banca confunde com subconsulta de tabela.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-BD-006",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "Transações",
+    enunciado: "Em transações de banco de dados, a propriedade que garante que uma transação seja executada por completo ou não seja executada é a:",
+    alternativas: {
+      A: "Atomicidade",
+      B: "Consistência",
+      C: "Isolamento",
+      D: "Durabilidade",
+      E: "Integridade"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Atomicidade garante o 'tudo ou nada': se uma parte falhar, a transação é desfeita.",
+      B: "Errada. Consistência garante que o banco saia de um estado válido para outro estado válido.",
+      C: "Errada. Isolamento trata da concorrência entre transações.",
+      D: "Errada. Durabilidade garante que o que foi confirmado permaneça gravado.",
+      E: "Errada. Integridade é conceito de restrições, não uma das propriedades ACID."
+    },
+    pegadinha: "ACID: Atomicidade, Consistência, Isolamento, Durabilidade. A banca descreve uma e nomeia outra.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-BD-007",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "Índices",
+    enunciado: "Sobre índices em banco de dados, é correto afirmar que:",
+    alternativas: {
+      A: "aceleram consultas, mas podem tornar INSERT, UPDATE e DELETE mais lentos",
+      B: "aceleram todos os tipos de operação, sem qualquer custo",
+      C: "impedem a duplicidade de registros",
+      D: "são obrigatórios em toda tabela",
+      E: "substituem a chave primária"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. O índice acelera leitura, mas precisa ser mantido a cada escrita, o que gera custo.",
+      B: "Errada. Não há ganho sem custo: escrita e armazenamento são afetados.",
+      C: "Errada. Unicidade é garantida por restrição UNIQUE/PK, não por qualquer índice.",
+      D: "Errada. Índices são opcionais e devem ser criados conforme a necessidade.",
+      E: "Errada. A chave primária é uma restrição; o índice é estrutura auxiliar de acesso."
+    },
+    pegadinha: "A banca vende o índice como 'só vantagem'. Todo índice tem custo de manutenção.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-BD-008",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "Integridade referencial",
+    enunciado: "Em uma chave estrangeira definida com ON DELETE CASCADE, ao excluir o registro pai:",
+    alternativas: {
+      A: "a exclusão é bloqueada",
+      B: "os registros filhos são excluídos automaticamente",
+      C: "os registros filhos ficam com a chave estrangeira nula",
+      D: "os registros filhos são movidos para outra tabela",
+      E: "nada acontece com os registros filhos"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O bloqueio ocorre com RESTRICT ou NO ACTION.",
+      B: "Correta. CASCADE propaga a exclusão aos registros dependentes.",
+      C: "Errada. Isso corresponde a ON DELETE SET NULL.",
+      D: "Errada. Não existe movimentação automática entre tabelas.",
+      E: "Errada. Sem ação configurada, a exclusão pode falhar ou ficar inconsistente, mas o CASCADE age."
+    },
+    pegadinha: "CASCADE exclui; SET NULL anula; RESTRICT bloqueia. A banca troca as três.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-BD-009",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "Modelagem",
+    enunciado: "Em um modelo entidade-relacionamento, um relacionamento 1:N indica que:",
+    alternativas: {
+      A: "uma ocorrência da entidade A se relaciona com várias de B, e cada B se relaciona com uma de A",
+      B: "várias ocorrências de A se relacionam com várias de B",
+      C: "cada A se relaciona com exatamente uma B",
+      D: "não há relacionamento entre as entidades",
+      E: "A e B são a mesma entidade"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. No 1:N, um lado se repete no outro, mas cada registro do lado N aponta para um único do lado 1.",
+      B: "Errada. Isso descreve N:N, que exige tabela associativa.",
+      C: "Errada. Isso descreve 1:1.",
+      D: "Errada. O relacionamento existe por definição.",
+      E: "Errada. Entidades distintas podem se relacionar; não se tornam a mesma."
+    },
+    pegadinha: "A banca descreve N:N e chama de 1:N. O 'cada B com uma A' é a chave da distinção.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-BD-010",
+    area: "especifica",
+    bloco: "Banco de Dados",
+    tema: "Comandos SQL",
+    enunciado: "Sobre os comandos SQL, é correto afirmar que:",
+    alternativas: {
+      A: "DELETE remove a estrutura da tabela",
+      B: "TRUNCATE remove todas as linhas, mas mantém a estrutura da tabela",
+      C: "DROP remove apenas as linhas da tabela",
+      D: "TRUNCATE pode ser filtrado com WHERE",
+      E: "DELETE remove a tabela e a recria vazia"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. DELETE remove linhas; a estrutura permanece.",
+      B: "Correta. TRUNCATE esvazia a tabela, mantendo sua definição.",
+      C: "Errada. DROP remove a tabela inteira (estrutura e dados).",
+      D: "Errada. TRUNCATE não aceita WHERE; é operação de esvaziamento total.",
+      E: "Errada. DELETE não recria a tabela."
+    },
+    pegadinha: "DELETE (linhas, com WHERE), TRUNCATE (todas as linhas, sem WHERE) e DROP (tabela inteira). A banca mistura.",
+    fonte: "autoral",
+    dificuldade: "facil"
   }
 ];

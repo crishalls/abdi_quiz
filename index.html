@@ -386,19 +386,29 @@ footer a{color:var(--muted)}
     const opts = [5,10,20,30].filter(n=>n<=total);
     if(!opts.includes(total) && total<=60) opts.push(total);
     const uniq = Array.from(new Set(opts)).sort((a,b)=>a-b);
+    const seen = new Set(DATA.history.map(h=>h.id));
+    const poolNow = SETUP.bloco==="all" ? BANCO : BANCO.filter(q=>q.bloco===SETUP.bloco);
+    const novas = poolNow.filter(q=>!seen.has(q.id)).length;
     $("qtdChips").innerHTML = uniq.map(n=>'<div class="chip '+(SETUP.n===n?"sel":"")+'" data-act="pick-qtd" data-n="'+n+'">'+n+'</div>').join("")
-      + '<div class="chip" style="opacity:.6;pointer-events:none">'+total+' disponíveis</div>';
+      + '<div class="chip" style="opacity:.65;pointer-events:none">'+total+' disponíveis · '+novas+' novas</div>';
     if(!uniq.includes(SETUP.n)) SETUP.n = uniq[uniq.length-1] || total;
 
     $("startBtn").disabled = total===0;
   }
 
   // ---------- sessão ----------
+  function pickQuestions(pool, n){
+    const seen = new Set(DATA.history.map(h=>h.id));
+    const novas = shuffle(pool.filter(q=>!seen.has(q.id)));
+    const vistas = shuffle(pool.filter(q=>seen.has(q.id)));
+    return novas.concat(vistas).slice(0, Math.min(n, pool.length));
+  }
+
   function startSession(mode, bloco, n){
     let pool = BANCO.slice();
     if(bloco && bloco!=="all") pool = pool.filter(q=>q.bloco===bloco);
     if(!pool.length){ alert("Não há questões nesse bloco."); return; }
-    const qs = shuffle(pool).slice(0, Math.min(n, pool.length));
+    const qs = pickQuestions(pool, n);
     SESS = { mode, qs, i:0, answers:[], start:Date.now(), evaluated:false };
     SELECTED = null; EVALUATED = false;
     show("quiz");
