@@ -1006,5 +1006,758 @@ window.QUESTOES = [
     pegadinha: "Responsividade = media queries (@media), não @supports.",
     fonte: "autoral",
     dificuldade: "facil"
+  },
+
+  {
+    id: "TI-AG-001",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "Manifesto Ágil",
+    enunciado: "Entre os valores do Manifesto Ágil, está:",
+    alternativas: {
+      A: "processos e ferramentas mais que indivíduos e interações",
+      B: "indivíduos e interações mais que processos e ferramentas",
+      C: "documentação abrangente mais que software funcionando",
+      D: "negociação de contratos mais que colaboração com o cliente",
+      E: "seguir o plano mais que responder a mudanças"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O Manifesto valoriza indivíduos e interações acima de processos e ferramentas.",
+      B: "Correta. É um dos quatro valores do Manifesto Ágil.",
+      C: "Errada. O valor é software funcionando acima de documentação abrangente.",
+      D: "Errada. O valor é colaboração com o cliente acima de negociação de contratos.",
+      E: "Errada. O valor é responder a mudanças acima de seguir o plano."
+    },
+    pegadinha: "A banca inverte os quatro valores. Decore na ordem: indivíduos, software, cliente, mudanças.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-AG-002",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "Scrum — papéis",
+    enunciado: "No Scrum, o responsável por maximizar o valor do produto e gerenciar o Product Backlog é o:",
+    alternativas: {
+      A: "Scrum Master",
+      B: "Product Owner",
+      C: "Development Team",
+      D: "Stakeholder",
+      E: "Gerente de Projetos"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O Scrum Master facilita o processo e remove impedimentos.",
+      B: "Correta. O Product Owner é o dono do produto e do Product Backlog.",
+      C: "Errada. O Development Team constrói o incremento.",
+      D: "Errada. Stakeholders são partes interessadas, não um papel do Scrum.",
+      E: "Errada. Gerente de Projetos não é papel previsto no Scrum."
+    },
+    pegadinha: "Product Owner = valor/backlog; Scrum Master = processo; time = entrega.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-AG-003",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "Scrum — eventos",
+    enunciado: "O evento do Scrum cujo objetivo é inspecionar o incremento e adaptar o Product Backlog é a:",
+    alternativas: {
+      A: "Sprint Planning",
+      B: "Daily Scrum",
+      C: "Sprint Review",
+      D: "Sprint Retrospective",
+      E: "Refinamento do Backlog"
+    },
+    correta: "C",
+    comentarios: {
+      A: "Errada. A Planning define o que será feito na Sprint.",
+      B: "Errada. A Daily é uma sincronização diária do time.",
+      C: "Correta. A Review inspeciona o incremento com os stakeholders e alimenta o backlog.",
+      D: "Errada. A Retrospective melhora o processo do time, não o produto.",
+      E: "Errada. Refinamento é atividade contínua, não um evento formal da Sprint."
+    },
+    pegadinha: "Review = produto/incremento; Retrospective = processo. A banca troca.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-AG-004",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "Scrum — artefatos",
+    enunciado: "O artefato que contém a lista priorizada de tudo o que pode ser feito no produto é o:",
+    alternativas: {
+      A: "Sprint Backlog",
+      B: "Product Backlog",
+      C: "Incremento",
+      D: "Definition of Done",
+      E: "Gráfico burndown"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O Sprint Backlog é o recorte da Sprint.",
+      B: "Correta. O Product Backlog é a lista única e priorizada de itens do produto.",
+      C: "Errada. Incremento é o resultado do trabalho da Sprint.",
+      D: "Errada. Definition of Done é um critério de qualidade.",
+      E: "Errada. Burndown é uma ferramenta de acompanhamento."
+    },
+    pegadinha: "Product Backlog (produto) x Sprint Backlog (Sprint). A banca troca.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-AG-005",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "Kanban",
+    enunciado: "O limite de WIP (Work in Progress) no Kanban serve para:",
+    alternativas: {
+      A: "aumentar o número de tarefas simultâneas",
+      B: "limitar o trabalho em andamento e melhorar o fluxo",
+      C: "definir o prazo final do projeto",
+      D: "substituir o papel do Scrum Master",
+      E: "medir o custo do projeto"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O WIP limita, não aumenta, o trabalho simultâneo.",
+      B: "Correta. Limitar o WIP reduz a sobrecarga e melhora o fluxo de entrega.",
+      C: "Errada. Kanban não define prazo por si só.",
+      D: "Errada. Kanban não tem Scrum Master.",
+      E: "Errada. Custo não é o foco do WIP."
+    },
+    pegadinha: "WIP é um teto, não uma meta. Limitar é o ponto.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-AG-006",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "Histórias de usuário",
+    enunciado: "Uma história de usuário bem escrita costuma seguir o formato:",
+    alternativas: {
+      A: "\"Como [papel], quero [funcionalidade], para [benefício]\"",
+      B: "\"O sistema deve [requisito] em [prazo]\"",
+      C: "\"Se [condição], então [ação]\"",
+      D: "\"Dado [contexto], quando [evento], então [resultado]\"",
+      E: "\"A tarefa [X] deve ser feita até [data]\""
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. O formato clássico é papel, funcionalidade e benefício.",
+      B: "Errada. É um formato de requisito tradicional, não de história.",
+      C: "Errada. É uma regra condicional, não uma história.",
+      D: "Errada. Esse é o formato Gherkin/BDD, usado em critérios de aceitação.",
+      E: "Errada. Isso é uma tarefa, não uma história de usuário."
+    },
+    pegadinha: "História = papel/funcionalidade/benefício. Gherkin (Dado/Quando/Então) é critério de aceitação.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-AG-007",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "Backlog",
+    enunciado: "O refinamento do backlog (backlog grooming) consiste em:",
+    alternativas: {
+      A: "excluir itens antigos do backlog",
+      B: "detalhar, estimar e priorizar itens do backlog com o time",
+      C: "trocar o Product Owner",
+      D: "encerrar a Sprint antecipadamente",
+      E: "medir a velocidade da equipe"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Refinar não é só excluir; é preparar os itens.",
+      B: "Correta. O refinamento deixa os itens prontos para a Sprint.",
+      C: "Errada. Refinamento não troca papéis.",
+      D: "Errada. Não encerra a Sprint.",
+      E: "Errada. Velocidade é medida separadamente."
+    },
+    pegadinha: "Refinamento = preparar itens; Planning = selecionar itens para a Sprint.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-AG-008",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "Git",
+    enunciado: "Em Git, uma branch é:",
+    alternativas: {
+      A: "uma cópia completa do repositório",
+      B: "uma linha independente de desenvolvimento que permite isolar mudanças",
+      C: "um backup automático na nuvem",
+      D: "um comando de merge",
+      E: "um tipo de commit"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Branch não é uma cópia completa; é um ponteiro para commits.",
+      B: "Correta. A branch isola o trabalho e permite integrar depois.",
+      C: "Errada. Backup é outro conceito.",
+      D: "Errada. Merge é o comando de integração.",
+      E: "Errada. Commit é um registro de mudança."
+    },
+    pegadinha: "Branch é um ponteiro leve, não uma cópia do repositório.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-AG-009",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "Git",
+    enunciado: "O comando git merge serve para:",
+    alternativas: {
+      A: "criar um repositório",
+      B: "integrar o histórico de uma branch em outra",
+      C: "desfazer um commit",
+      D: "enviar alterações ao repositório remoto",
+      E: "listar as branches"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Criar repositório é git init.",
+      B: "Correta. O merge integra históricos de branches.",
+      C: "Errada. Desfazer commit é git revert/reset.",
+      D: "Errada. Enviar é git push.",
+      E: "Errada. Listar é git branch."
+    },
+    pegadinha: "merge integra; push envia; pull traz. A banca troca.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-AG-010",
+    area: "especifica",
+    bloco: "Ágil e DevOps",
+    tema: "CI/CD",
+    enunciado: "Integração contínua (CI) consiste em:",
+    alternativas: {
+      A: "implantar em produção a cada commit, sem testes",
+      B: "integrar frequentemente o código em um repositório comum e validar com build e testes automatizados",
+      C: "fazer deploy manual uma vez por mês",
+      D: "manter branches isoladas por meses",
+      E: "substituir os testes por revisão manual"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. CI não é deploy sem testes; isso seria uma prática ruim.",
+      B: "Correta. CI integra e valida o código continuamente.",
+      C: "Errada. Deploy manual mensal é o oposto.",
+      D: "Errada. Branches longas dificultam a integração.",
+      E: "Errada. Revisão manual não substitui testes automatizados."
+    },
+    pegadinha: "CI = integrar/testar; CD = entregar/implantar. A banca mistura.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+
+  {
+    id: "TI-QS-001",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "Tipos de teste",
+    enunciado: "Um teste que verifica uma única função ou classe, de forma isolada, é chamado de:",
+    alternativas: {
+      A: "teste de integração",
+      B: "teste unitário",
+      C: "teste funcional",
+      D: "teste de regressão",
+      E: "teste de aceitação"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Integração testa a interação entre componentes.",
+      B: "Correta. O teste unitário isola a menor unidade de código.",
+      C: "Errada. Funcional valida o comportamento do sistema.",
+      D: "Errada. Regressão garante que mudanças não quebraram o que funcionava.",
+      E: "Errada. Aceitação valida com o usuário/cliente."
+    },
+    pegadinha: "Unitário = unidade isolada; integração = partes juntas; funcional = comportamento.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-QS-002",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "TDD",
+    enunciado: "No TDD (Test-Driven Development), o ciclo é:",
+    alternativas: {
+      A: "escrever o código e, depois, o teste",
+      B: "escrever o teste que falha, implementar o código e refatorar",
+      C: "documentar, implementar e testar",
+      D: "testar apenas em produção",
+      E: "revisar o código sem testes"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. No TDD, o teste vem antes.",
+      B: "Correta. É o ciclo red-green-refactor.",
+      C: "Errada. Não é o ciclo do TDD.",
+      D: "Errada. Testar em produção é risco, não TDD.",
+      E: "Errada. Revisão não substitui testes."
+    },
+    pegadinha: "TDD = teste primeiro. Red (falha) → Green (passa) → Refactor.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-QS-003",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "Caixa branca x preta",
+    enunciado: "O teste de caixa branca caracteriza-se por:",
+    alternativas: {
+      A: "considerar apenas entradas e saídas, sem ver o código",
+      B: "analisar a estrutura interna do código e os caminhos de execução",
+      C: "ser feito apenas pelo usuário final",
+      D: "dispensar casos de teste",
+      E: "ser exclusivo de testes de aceitação"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Isso descreve caixa preta.",
+      B: "Correta. Caixa branca olha a estrutura e os caminhos internos.",
+      C: "Errada. O usuário final faz aceitação, não caixa branca.",
+      D: "Errada. Casos de teste são essenciais.",
+      E: "Errada. Aceitação é outra categoria."
+    },
+    pegadinha: "Caixa branca = código visível; caixa preta = só entradas/saídas.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-QS-004",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "Revisão de código",
+    enunciado: "O principal objetivo da revisão de código (code review) é:",
+    alternativas: {
+      A: "aumentar o número de linhas de código",
+      B: "identificar defeitos e melhorar a qualidade antes da integração",
+      C: "substituir os testes automatizados",
+      D: "medir a produtividade individual",
+      E: "alterar os requisitos do produto"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Quantidade de linhas não é qualidade.",
+      B: "Correta. A revisão encontra defeitos e melhora o código antes do merge.",
+      C: "Errada. Revisão complementa, não substitui, testes.",
+      D: "Errada. Não é ferramenta de produtividade individual.",
+      E: "Errada. Requisitos são tratados em outra etapa."
+    },
+    pegadinha: "Code review não é teste nem métrica de produtividade.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-QS-005",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "OWASP — SQL Injection",
+    enunciado: "A forma mais eficaz de prevenir SQL injection é:",
+    alternativas: {
+      A: "concatenar strings na consulta",
+      B: "usar prepared statements com parâmetros",
+      C: "esconder o código-fonte",
+      D: "usar apenas HTTPS",
+      E: "limitar o tamanho da senha"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Concatenar é justamente o que permite a injeção.",
+      B: "Correta. Prepared statements separam código e dados.",
+      C: "Errada. Esconder o código não impede a injeção.",
+      D: "Errada. HTTPS protege o transporte, não a consulta.",
+      E: "Errada. Tamanho de senha não tem relação."
+    },
+    pegadinha: "HTTPS não impede SQL injection. A defesa é parametrizar a consulta.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-QS-006",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "OWASP — XSS",
+    enunciado: "O XSS (Cross-Site Scripting) ocorre quando:",
+    alternativas: {
+      A: "o atacante injeta script malicioso que é executado no navegador de outro usuário",
+      B: "o banco de dados é apagado",
+      C: "a conexão é criptografada",
+      D: "o servidor fica offline",
+      E: "o usuário esquece a senha"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. O XSS executa script no contexto da página, no navegador da vítima.",
+      B: "Errada. Apagar banco é outro tipo de ataque.",
+      C: "Errada. Criptografia é proteção, não ataque.",
+      D: "Errada. Indisponibilidade é negação de serviço.",
+      E: "Errada. Isso é problema de credencial."
+    },
+    pegadinha: "XSS = script no navegador; SQL injection = comando no banco.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-QS-007",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "OWASP — CSRF",
+    enunciado: "O CSRF (Cross-Site Request Forgery) é mitigado principalmente com:",
+    alternativas: {
+      A: "tokens anti-CSRF e validação de origem",
+      B: "compressão gzip",
+      C: "cache de CDN",
+      D: "minificação de JavaScript",
+      E: "uso de HTTP em vez de HTTPS"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Tokens e validação de origem impedem requisições forjadas.",
+      B: "Errada. Compressão não tem relação com CSRF.",
+      C: "Errada. Cache não protege contra CSRF.",
+      D: "Errada. Minificação é otimização, não segurança.",
+      E: "Errada. HTTP piora a segurança."
+    },
+    pegadinha: "CSRF explora a sessão do usuário; o token prova que a requisição é legítima.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-QS-008",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "Autenticação x autorização",
+    enunciado: "A diferença entre autenticação e autorização é:",
+    alternativas: {
+      A: "autenticação verifica quem é o usuário; autorização define o que ele pode fazer",
+      B: "são sinônimos",
+      C: "autorização verifica a identidade; autenticação define permissões",
+      D: "ambas tratam apenas de criptografia",
+      E: "autenticação é feita só por biometria"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Autenticar = provar identidade; autorizar = conceder acesso.",
+      B: "Errada. São conceitos distintos.",
+      C: "Errada. Inverte os conceitos.",
+      D: "Errada. Criptografia é uma ferramenta, não a definição.",
+      E: "Errada. Há vários fatores de autenticação."
+    },
+    pegadinha: "401 = não autenticado; 403 = autenticado sem autorização. A mesma lógica.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-QS-009",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "LGPD",
+    enunciado: "Segundo a LGPD, o tratamento de dados pessoais deve ter:",
+    alternativas: {
+      A: "base legal e finalidade específica",
+      B: "consentimento em todos os casos, sem exceção",
+      C: "armazenamento eterno",
+      D: "compartilhamento irrestrito",
+      E: "dispensa de medidas de segurança"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Todo tratamento precisa de base legal e finalidade.",
+      B: "Errada. O consentimento é apenas uma das bases legais.",
+      C: "Errada. A LGPD prevê eliminação e minimização.",
+      D: "Errada. Compartilhamento é restrito.",
+      E: "Errada. Segurança é obrigação."
+    },
+    pegadinha: "Consentimento não é a única base legal. A banca costuma dizer que é.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-QS-010",
+    area: "especifica",
+    bloco: "Qualidade e Segurança",
+    tema: "Princípio do menor privilégio",
+    enunciado: "O princípio do menor privilégio determina que:",
+    alternativas: {
+      A: "todos os usuários devem ser administradores",
+      B: "cada usuário deve ter apenas as permissões necessárias para sua função",
+      C: "as senhas devem ser compartilhadas",
+      D: "o acesso deve ser irrestrito",
+      E: "a autenticação é opcional"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Isso viola o princípio.",
+      B: "Correta. Conceder o mínimo necessário reduz o impacto de falhas.",
+      C: "Errada. Compartilhar senha é má prática.",
+      D: "Errada. Acesso irrestrito é o oposto.",
+      E: "Errada. Autenticação é essencial."
+    },
+    pegadinha: "Menor privilégio = mínimo necessário, não 'todos admin'.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+
+  {
+    id: "TI-SU-001",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "ITIL — incidente x problema",
+    enunciado: "No ITIL, a diferença entre incidente e problema é:",
+    alternativas: {
+      A: "incidente é a causa raiz; problema é o sintoma",
+      B: "incidente é uma interrupção ou redução não planejada do serviço; problema é a causa raiz de incidentes",
+      C: "são sinônimos",
+      D: "problema é sempre mais grave que incidente",
+      E: "incidente só existe em hardware"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Inverte os conceitos.",
+      B: "Correta. Incidente é o evento; problema é a causa raiz.",
+      C: "Errada. São conceitos distintos no ITIL.",
+      D: "Errada. Gravidade não define a diferença.",
+      E: "Errada. Incidente pode ocorrer em software, rede, processo etc."
+    },
+    pegadinha: "Incidente = sintoma; problema = causa. A banca inverte.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-SU-002",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "Gestão de mudanças",
+    enunciado: "O objetivo do gerenciamento de mudanças é:",
+    alternativas: {
+      A: "impedir qualquer alteração no ambiente",
+      B: "controlar mudanças de forma planejada, avaliando risco e impacto",
+      C: "aumentar o número de mudanças por mês",
+      D: "substituir o service desk",
+      E: "reduzir o SLA"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O objetivo não é impedir, mas controlar.",
+      B: "Correta. A mudança é avaliada, aprovada e planejada.",
+      C: "Errada. Volume não é o objetivo.",
+      D: "Errada. São processos diferentes.",
+      E: "Errada. Não tem relação com reduzir SLA."
+    },
+    pegadinha: "Gestão de mudanças não proíbe mudanças: ela reduz risco.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-SU-003",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "SLA",
+    enunciado: "Um SLA (Acordo de Nível de Serviço) define:",
+    alternativas: {
+      A: "o contrato de trabalho da equipe",
+      B: "os níveis de serviço acordados entre provedor e cliente, com métricas e responsabilidades",
+      C: "o código-fonte do sistema",
+      D: "a arquitetura do banco de dados",
+      E: "o plano de marketing"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Isso é contrato de trabalho.",
+      B: "Correta. O SLA formaliza níveis, métricas e responsabilidades.",
+      C: "Errada. Código não é SLA.",
+      D: "Errada. Arquitetura é outra coisa.",
+      E: "Errada. Marketing não é SLA."
+    },
+    pegadinha: "SLA é com o cliente; OLA é interno entre equipes.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-SU-004",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "OLA",
+    enunciado: "Um OLA (Operational Level Agreement) é:",
+    alternativas: {
+      A: "um acordo interno entre equipes de TI para suportar o SLA",
+      B: "um contrato com o cliente final",
+      C: "uma lei de proteção de dados",
+      D: "um tipo de incidente",
+      E: "um relatório financeiro"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. O OLA é interno e sustenta o cumprimento do SLA.",
+      B: "Errada. O contrato com o cliente é o SLA.",
+      C: "Errada. Lei de dados é LGPD.",
+      D: "Errada. Não é incidente.",
+      E: "Errada. Não é relatório financeiro."
+    },
+    pegadinha: "SLA = externo; OLA = interno.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-SU-005",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "Métricas",
+    enunciado: "O MTTR (Mean Time To Repair) mede:",
+    alternativas: {
+      A: "o tempo médio para restaurar o serviço após uma falha",
+      B: "o tempo médio entre falhas",
+      C: "a disponibilidade anual",
+      D: "o custo da mudança",
+      E: "o número de usuários atendidos"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. MTTR é o tempo médio de reparo/restauração.",
+      B: "Errada. Tempo entre falhas é MTBF.",
+      C: "Errada. Disponibilidade é outro cálculo.",
+      D: "Errada. Custo não é MTTR.",
+      E: "Errada. Usuários não é MTTR."
+    },
+    pegadinha: "MTTR = reparo; MTBF = entre falhas. A banca troca as siglas.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-SU-006",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "Disponibilidade",
+    enunciado: "A disponibilidade de um serviço é calculada por:",
+    alternativas: {
+      A: "tempo em funcionamento dividido pelo tempo total planejado",
+      B: "número de chamados dividido pelo número de usuários",
+      C: "custo dividido pela receita",
+      D: "linhas de código divididas por defeitos",
+      E: "tempo de downtime dividido pelo tempo de uptime"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Disponibilidade = uptime / tempo total planejado.",
+      B: "Errada. Isso mede chamados por usuário.",
+      C: "Errada. Isso é indicador financeiro.",
+      D: "Errada. Isso é métrica de código.",
+      E: "Errada. A fórmula correta usa o tempo total, não o uptime no denominador."
+    },
+    pegadinha: "Disponibilidade = uptime / tempo total. Não é downtime / uptime.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-SU-007",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "Observabilidade",
+    enunciado: "Qual conjunto representa os três pilares da observabilidade?",
+    alternativas: {
+      A: "logs, métricas e traces",
+      B: "HTML, CSS e JavaScript",
+      C: "TCP, UDP e ICMP",
+      D: "backup, restore e archive",
+      E: "usuário, senha e token"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Logs, métricas e traces são os três pilares.",
+      B: "Errada. São tecnologias de front-end.",
+      C: "Errada. São protocolos de rede.",
+      D: "Errada. São rotinas de backup.",
+      E: "Errada. São elementos de autenticação."
+    },
+    pegadinha: "Observabilidade = logs + métricas + traces.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-SU-008",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "Níveis de suporte",
+    enunciado: "O nível 1 (N1) de suporte é tipicamente responsável por:",
+    alternativas: {
+      A: "desenvolvimento de novas funcionalidades",
+      B: "atendimento inicial, triagem e resolução de chamados simples",
+      C: "definição da arquitetura corporativa",
+      D: "auditoria contábil",
+      E: "contratação de fornecedores"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Desenvolvimento é outra função.",
+      B: "Correta. O N1 faz o primeiro atendimento e a triagem.",
+      C: "Errada. Arquitetura é atividade especializada.",
+      D: "Errada. Auditoria contábil não é suporte.",
+      E: "Errada. Contratação é compras/gestão."
+    },
+    pegadinha: "N1 resolve o simples e escala; N2/N3 aprofundam.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-SU-009",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "Prioridade de incidentes",
+    enunciado: "Na gestão de incidentes, a prioridade costuma ser definida por:",
+    alternativas: {
+      A: "impacto x urgência",
+      B: "ordem alfabética do solicitante",
+      C: "nome do analista",
+      D: "custo do chamado",
+      E: "número de linhas de código"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Prioridade = impacto x urgência (matriz de priorização).",
+      B: "Errada. Não é critério técnico.",
+      C: "Errada. Não é critério técnico.",
+      D: "Errada. Custo não define prioridade operacional.",
+      E: "Errada. Não tem relação."
+    },
+    pegadinha: "Prioridade não é 'quem grita mais': é impacto x urgência.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-SU-010",
+    area: "especifica",
+    bloco: "Sustentação e Gestão de TI",
+    tema: "Homologação",
+    enunciado: "A homologação de uma solução de TI consiste em:",
+    alternativas: {
+      A: "validar que a solução atende aos requisitos e está apta a entrar em produção",
+      B: "comprar licenças de software",
+      C: "contratar a equipe de desenvolvimento",
+      D: "apagar os dados de teste",
+      E: "aumentar a capacidade do servidor"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Homologar é validar requisitos e aprovar a solução.",
+      B: "Errada. Licenças são aquisição.",
+      C: "Errada. Contratação é RH.",
+      D: "Errada. Apagar dados não é homologar.",
+      E: "Errada. Escalar servidor é infraestrutura."
+    },
+    pegadinha: "Homologação = aceite formal; não é deploy nem compra.",
+    fonte: "autoral",
+    dificuldade: "facil"
   }
 ];
