@@ -1,8 +1,8 @@
 {
-  "name": "ABDI Quiz — API Desenvolvimento de TI",
-  "short_name": "ABDI Quiz",
-  "description": "Banco de questões comentadas para o processo seletivo da ABDI, perfil API – Desenvolvimento de TI.",
-  "start_url": "./",
+  "name": "ABDI — Treino FGV",
+  "short_name": "Treino FGV",
+  "description": "Treino por matéria para o processo seletivo da ABDI, perfil API – Desenvolvimento de TI.",
+  "start_url": "./fgv.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

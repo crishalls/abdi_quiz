@@ -1,5 +1,5 @@
 /* Service worker — ABDI Quiz */
-const CACHE = "abdiq-v10";
+const CACHE = "abdiq-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
           return resp;
         })
-        .catch(() => caches.match("./index.html"));
+        .catch(() => caches.match("./fgv.html"));
     })
   );
 });
