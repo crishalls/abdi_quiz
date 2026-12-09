@@ -171,7 +171,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       fbDb.collection("bancos").doc(uid).get().then(snap => {
         const d = snap.data() || {};
         if(Array.isArray(d.questoes) && d.questoes.length){ showApp(d.questoes); }
-        else { $("importCard").style.display=""; showGate("Banco ainda não importado."); }
+        else { $("importCard").style.display=""; showGate("Banco ainda não importado para " + (user.email || uid) + "."); }
       }).catch(e => showGate("Erro ao ler o banco: " + e.message + " — publique as regras do Firestore."));
     });
     $("loginBtn").onclick = () => {
