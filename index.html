@@ -175,6 +175,9 @@ footer a{color:var(--muted)}
         <button class="btn ghost" data-act="stats">
           <span class="ico">📊</span><span class="txt">Estatísticas<small>Desempenho por bloco</small></span>
         </button>
+        <a class="btn ghost" href="fgv.html" style="text-decoration:none">
+          <span class="ico">☁️</span><span class="txt">Treino FGV<small>Banco privado (login Google)</small></span>
+        </a>
       </div>
 
       <div class="card">
@@ -759,7 +762,7 @@ footer a{color:var(--muted)}
       errors: DATA.errors,
       days: DATA.days,
       updatedAt: Date.now()
-    }).then(() => setSyncStatus("ok")).catch(() => setSyncStatus("offline"));
+    }, { merge: true }).then(() => setSyncStatus("ok")).catch(() => setSyncStatus("offline"));
   }
 
   function scheduleSync(){

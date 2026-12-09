@@ -1,8 +1,9 @@
 /* Service worker — ABDI Quiz */
-const CACHE = "abdiq-v6";
+const CACHE = "abdiq-v7";
 const ASSETS = [
   "./",
   "./index.html",
+  "./fgv.html",
   "./questoes.js",
   "./firebase-config.js",
   "./manifest.json",

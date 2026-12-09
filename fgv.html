@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Treino por matéria — ABDI</title>
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--card2:#18233a;--line:#22304a;--txt:#e2e8f0;--muted:#94a3b8;--dim:#64748b;--ok:#10b981;--no:#ef4444;--warn:#f59e0b;--blue:#3b82f6}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#12203a 0%,var(--bg) 55%);color:var(--txt);min-height:100dvh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px}
+h1{font-size:18px;font-weight:800}.sub{font-size:11px;color:var(--muted);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.card-title{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
+.stat .v{font-size:24px;font-weight:800}.stat .l{font-size:10px;color:var(--muted);margin-top:4px}
+.stat.ok .v{color:var(--ok)}.stat.blue .v{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:8px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-size:12px;font-weight:600;color:var(--txt);cursor:pointer}
+.chip.sel{background:rgba(16,185,129,.16);border-color:var(--ok);color:var(--ok)}
+.chip small{opacity:.65;font-weight:500}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:15px;border:none;border-radius:14px;font-size:14.5px;font-weight:700;cursor:pointer;color:var(--txt);background:var(--card);border:1px solid var(--line);margin-top:10px}
+.btn.primary{background:linear-gradient(135deg,var(--ok),#059669);color:#04120c;border:none}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.4;pointer-events:none}
+.screen{display:none}.screen.active{display:block}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qcount{font-size:12px;color:var(--muted);font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.progress{height:6px;background:#1c2740;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#34d399);transition:width .3s}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--ok);background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);padding:4px 9px;border-radius:99px;margin-bottom:10px}
+.qtext{font-size:15.5px;line-height:1.5;font-weight:600;margin-bottom:16px}
+.alts{display:flex;flex-direction:column;gap:9px}
+.alt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:13.5px;line-height:1.42;color:var(--txt);cursor:pointer}
+.alt .let{flex:0 0 24px;height:24px;border-radius:7px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:var(--muted)}
+.alt.sel{border-color:var(--blue);background:rgba(59,130,246,.08)}
+.alt.sel .let{background:var(--blue);color:#fff;border-color:var(--blue)}
+.alt.ok{border-color:var(--ok);background:rgba(16,185,129,.1)}
+.alt.ok .let{background:var(--ok);color:#04120c;border-color:var(--ok)}
+.alt.no{border-color:var(--no);background:rgba(239,68,68,.08)}
+.alt.no .let{background:var(--no);color:#fff;border-color:var(--no)}
+.alt:disabled{cursor:default}
+.feedback{margin-top:14px;border-radius:14px;padding:14px;border:1px solid var(--line);background:var(--card2);display:none}
+.feedback.show{display:block}
+.fb-head{font-size:13px;font-weight:800;margin-bottom:10px}
+.fb-head.ok{color:var(--ok)}.fb-head.no{color:var(--no)}
+.fb-item{font-size:12.5px;line-height:1.45;color:var(--muted);margin:7px 0;padding-left:20px;position:relative}
+.fb-item b{color:var(--txt)}
+.fb-item .mk{position:absolute;left:0;top:0;font-weight:900}
+.fb-item.c .mk{color:var(--ok)}.fb-item.w .mk{color:var(--no)}
+.pegadinha{margin-top:11px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:11px;padding:11px 12px;font-size:12px;line-height:1.45;color:#fcd34d}
+.pegadinha b{color:var(--warn)}
+.src{font-size:11px;color:var(--dim);margin-top:10px}
+.nav{display:flex;gap:8px;margin-top:12px}.nav .btn{margin-top:0}
+.score{text-align:center;padding:8px 0}
+.score .big{font-size:44px;font-weight:900;letter-spacing:-2px;line-height:1}
+.score .pts{font-size:13px;color:var(--muted);margin-top:6px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:8px;padding:12px 13px}
+.rev .h{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;margin-bottom:6px}
+.badge{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
+.badge.ok{background:rgba(16,185,129,.15);color:var(--ok)}.badge.no{background:rgba(239,68,68,.15);color:var(--no)}
+.rev p{font-size:12px;line-height:1.5;color:var(--muted);margin-top:4px}.rev p b{color:var(--txt)}
+.note{font-size:11px;color:var(--dim);line-height:1.5;margin-top:10px}
+footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Treino por matéria</h1><div class="sub">ABDI · API Desenvolvimento de TI</div></div>
+    <span class="tag" id="bankPill">—</span>
+  </header>
+
+  
+  <div id="gate">
+    <div class="card">
+      <div class="tag">Treino FGV</div>
+      <h2 style="font-size:18px;font-weight:800">Banco privado</h2>
+      <p class="note">Entre com Google para carregar as questões. O banco fica no seu Firestore, liberado apenas para a sua conta — ele não está no repositório público.</p>
+      <button class="btn primary" id="loginBtn">Entrar com Google</button>
+      <p class="note" id="gateMsg"></p>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Voltar ao app</a>
+    </div>
+    <div class="card" id="importCard" style="display:none">
+      <div class="card-title">Importar banco (uma vez)</div>
+      <p class="note">Selecione o arquivo <b>banco_fgv.json</b> (352 questões). Ele será gravado na sua conta do Firebase.</p>
+      <input type="file" id="fileInput" accept=".json" style="margin-top:10px;color:var(--muted);font-size:12px">
+      <button class="btn primary" id="importBtn">Importar</button>
+      <p class="note" id="importMsg"></p>
+    </div>
+  </div>
+
+  <main id="app" style="display:none">
+    <section id="home" class="screen active">
+      <div class="grid2">
+        <div class="stat blue"><div class="v" id="stTotal">0</div><div class="l">Respondidas</div></div>
+        <div class="stat ok"><div class="v" id="stAcc">0%</div><div class="l">Acerto</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Matéria</div>
+        <div class="chips" id="matChips"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Modo</div>
+        <div class="chips" id="modeChips">
+          <div class="chip sel" data-mode="treino">Treino <small>(feedback na hora)</small></div>
+          <div class="chip" data-mode="simulado">Simulado <small>(gabarito no fim)</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Quantidade</div>
+        <div class="chips" id="qtdChips"></div>
+      </div>
+
+      <button class="btn primary" id="startBtn">Começar</button>
+      <p class="note" id="noteHome"></p>
+    </section>
+
+    <section id="quiz" class="screen">
+      <div class="qtop"><span class="qcount" id="qcount">1 / 10</span><span class="timer" id="timer">00:00</span></div>
+      <div class="progress"><i id="qprog"></i></div>
+      <span class="tag" id="qtag">Matéria</span>
+      <div class="qtext" id="qtext"></div>
+      <div class="alts" id="alts"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn primary" id="actionBtn" disabled>Confirmar</button>
+      <button class="btn ghost" id="quitBtn">Sair</button>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="score">
+        <div class="big" id="resPct">0%</div>
+        <div class="pts" id="resMsg"></div>
+      </div>
+      <div class="card"><div class="card-title">Revisão</div><div id="revList"></div></div>
+      <button class="btn primary" id="againBtn">Novo treino</button>
+    </section>
+  </main>
+
+  <footer>Questões FGV (uso pessoal) + autorais · banco privado no Firestore<br>Acesso somente com login</footer>
+</div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const gate = $("gate"), app = $("app");
+  let fbAuth=null, fbDb=null, uid=null;
+  function showGate(msg){ gate.style.display=""; app.style.display="none"; if(msg) $("gateMsg").textContent=msg; }
+  function showApp(bank){ gate.style.display="none"; app.style.display=""; if(window.__startTreino) window.__startTreino(bank); }
+  function init(){
+    const pill = $("bankPill"); if(pill) pill.textContent = "FGV";
+    if(!window.FIREBASE_CONFIG || !window.firebase){ showGate("Firebase não carregou."); return; }
+    if(!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
+    fbAuth = firebase.auth(); fbDb = firebase.firestore();
+    fbAuth.onAuthStateChanged(user => {
+      if(!user){ uid=null; $("importCard").style.display="none"; showGate(""); return; }
+      uid = user.uid;
+      $("gateMsg").textContent = "Conectado como " + (user.email || "");
+      fbDb.collection("users").doc(uid).get().then(snap => {
+        const d = snap.data() || {};
+        if(Array.isArray(d.fgv) && d.fgv.length){ showApp(d.fgv); }
+        else { $("importCard").style.display=""; showGate("Banco ainda não importado."); }
+      }).catch(e => showGate("Erro ao ler o banco: " + e.message));
+    });
+    $("loginBtn").onclick = () => {
+      const p = new firebase.auth.GoogleAuthProvider();
+      fbAuth.signInWithPopup(p).catch(err => {
+        if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(err.code)) fbAuth.signInWithRedirect(p);
+        else $("gateMsg").textContent = "Erro: " + err.message;
+      });
+    };
+    $("importBtn").onclick = () => {
+      const f = $("fileInput").files[0];
+      if(!f){ $("importMsg").textContent = "Selecione o arquivo."; return; }
+      const r = new FileReader();
+      r.onload = () => {
+        try{
+          const bank = JSON.parse(r.result);
+          if(!Array.isArray(bank) || !bank.length) throw new Error("JSON inválido");
+          fbDb.collection("users").doc(uid).set({fgv: bank}, {merge:true})
+            .then(()=>{ showApp(bank); })
+            .catch(e=>{ $("importMsg").textContent = "Erro: " + e.message; });
+        }catch(e){ $("importMsg").textContent = "Erro: " + e.message; }
+      };
+      r.readAsText(f);
+    };
+  }
+  window.addEventListener("load", init);
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  let BANCO = [];
+  const $ = id => document.getElementById(id);
+  const LS = "treino_abdi_v1";
+  let DATA = load();
+  let SESS = null, SEL = null, EVAL = false, TIMER = null;
+  let SETUP = { materia: "Todas", mode: "treino", n: 10 };
+
+  function load(){
+    try{ const d = JSON.parse(localStorage.getItem(LS)); if(d) return {history:d.history||[]}; }catch(e){}
+    return {history:[]};
+  }
+  function save(){ try{ localStorage.setItem(LS, JSON.stringify(DATA)); }catch(e){} }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; }
+  function materias(){ const m={}; BANCO.forEach(q=>{ m[q.materia]=(m[q.materia]||0)+1; }); return Object.keys(m).sort((a,b)=>m[b]-m[a]); }
+  function show(name){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(name).classList.add("active"); window.scrollTo({top:0,behavior:"instant"}); if(name!=="quiz") stopTimer(); }
+
+  function renderHome(){
+    const h = DATA.history;
+    $("stTotal").textContent = h.length;
+    $("stAcc").textContent = (h.length ? Math.round(h.filter(x=>x.correct).length*100/h.length) : 0) + "%";
+    $("bankPill").textContent = BANCO.length + " questões";
+    const ms = materias();
+    $("matChips").innerHTML = '<div class="chip '+(SETUP.materia==="Todas"?"sel":"")+'" data-mat="Todas">Todas <small>('+BANCO.length+')</small></div>' +
+      ms.map(m=>'<div class="chip '+(SETUP.materia===m?"sel":"")+'" data-mat="'+esc(m)+'">'+esc(m)+' <small>('+ (BANCO.filter(q=>q.materia===m).length) +')</small></div>').join("");
+    const total = SETUP.materia==="Todas" ? BANCO.length : BANCO.filter(q=>q.materia===SETUP.materia).length;
+    const opts = [5,10,20,30].filter(n=>n<=total); if(!opts.includes(total)&&total<=60) opts.push(total);
+    const uniq = Array.from(new Set(opts)).sort((a,b)=>a-b);
+    if(!uniq.includes(SETUP.n)) SETUP.n = uniq[uniq.length-1] || total;
+    $("qtdChips").innerHTML = uniq.map(n=>'<div class="chip '+(SETUP.n===n?"sel":"")+'" data-n="'+n+'">'+n+'</div>').join("") +
+      '<div class="chip" style="opacity:.65;pointer-events:none">'+total+' disponíveis</div>';
+    $("startBtn").disabled = total===0;
+    $("noteHome").textContent = "Questões de TI e gerais: FGV (uso pessoal). Questões de blocos específicos e Informática básica: autorais.";
+  }
+
+  function start(){
+    let pool = SETUP.materia==="Todas" ? BANCO.slice() : BANCO.filter(q=>q.materia===SETUP.materia);
+    if(!pool.length) return;
+    SESS = { mode: SETUP.mode, qs: shuffle(pool).slice(0, Math.min(SETUP.n, pool.length)), i:0, answers:[], start:Date.now() };
+    SEL = null; EVAL = false;
+    show("quiz"); startTimer(); renderQ();
+  }
+
+  function renderQ(){
+    const q = SESS.qs[SESS.i]; SEL=null; EVAL=false;
+    $("qcount").textContent = (SESS.i+1)+" / "+SESS.qs.length;
+    $("qprog").style.width = (SESS.i/SESS.qs.length*100)+"%";
+    $("qtag").textContent = q.materia + (q.prova ? " · " + q.prova : "");
+    $("qtext").textContent = q.enunciado;
+    $("alts").innerHTML = ["A","B","C","D","E"].map(l=>'<button class="alt" data-alt="'+l+'"><span class="let">'+l+'</span><span>'+esc(q.alternativas[l]||"")+'</span></button>').join("");
+    $("alts").querySelectorAll(".alt").forEach(b=>b.addEventListener("click",()=>select(b.dataset.alt)));
+    $("feedback").className="feedback"; $("feedback").innerHTML="";
+    const btn=$("actionBtn"); btn.disabled=true; btn.textContent = SESS.mode==="simulado" ? "Próxima" : "Confirmar";
+  }
+  function select(l){ if(EVAL) return; SEL=l; $("alts").querySelectorAll(".alt").forEach(b=>b.classList.toggle("sel",b.dataset.alt===l)); $("actionBtn").disabled=false; }
+  function evaluate(){
+    const q=SESS.qs[SESS.i], ok=SEL===q.correta; EVAL=true;
+    SESS.answers.push({id:q.id, materia:q.materia, correct:ok, chosen:SEL});
+    $("alts").querySelectorAll(".alt").forEach(b=>{ b.disabled=true; b.classList.remove("sel"); if(b.dataset.alt===q.correta)b.classList.add("ok"); else if(b.dataset.alt===SEL)b.classList.add("no"); });
+    const fb=$("feedback"); let html='<div class="fb-head '+(ok?"ok":"no")+'">'+(ok?"✓ Correta":"✗ Incorreta — gabarito: "+q.correta)+'</div>';
+    if(q.comentarios){
+      ["A","B","C","D","E"].forEach(l=>{ const c=q.comentarios[l]||""; const cls=l===q.correta?"c":(l===SEL?"w":""); const mk=l===q.correta?"✓":(l===SEL?"✗":"·"); html+='<div class="fb-item '+cls+'"><span class="mk">'+mk+'</span><b>'+l+')</b> '+esc(c)+'</div>'; });
+    }
+    if(q.pegadinha) html+='<div class="pegadinha"><b>Pegadinha:</b> '+esc(q.pegadinha)+'</div>';
+    html+='<div class="src">Fonte: '+esc(q.fonte)+'</div>';
+    fb.innerHTML=html; fb.classList.add("show");
+    const btn=$("actionBtn"); btn.disabled=false; btn.textContent = SESS.i===SESS.qs.length-1 ? "Ver resultado" : "Próxima";
+  }
+  function advance(){
+    if(SESS.mode==="simulado"){ const q=SESS.qs[SESS.i]; SESS.answers.push({id:q.id, materia:q.materia, correct:SEL===q.correta, chosen:SEL}); }
+    if(SESS.i===SESS.qs.length-1){ finish(); return; }
+    SESS.i++; renderQ();
+  }
+  function finish(){
+    stopTimer();
+    const now=Date.now();
+    SESS.answers.forEach(a=>DATA.history.push({...a, ts:now}));
+    save();
+    const total=SESS.answers.length, acertos=SESS.answers.filter(a=>a.correct).length;
+    const pct=Math.round(acertos*100/total);
+    $("resPct").textContent=pct+"%";
+    $("resMsg").textContent=acertos+" de "+total+" acertos";
+    $("revList").innerHTML=SESS.answers.map((a,i)=>{
+      const q=SESS.qs[i];
+      return '<div class="rev"><div class="h"><span class="badge '+(a.correct?"ok":"no")+'">'+(a.correct?"✓":"✗")+'</span>Q'+(i+1)+' · '+esc(q.materia)+'</div>'+
+        '<p><b>'+esc(q.enunciado.length>160?q.enunciado.slice(0,160)+"...":q.enunciado)+'</b></p>'+
+        '<p>Sua resposta: <b>'+(a.chosen||"—")+'</b> · Correta: <b>'+q.correta+'</b></p>'+
+        '<p>Fonte: '+esc(q.fonte)+'</p></div>';
+    }).join("");
+    show("result");
+  }
+  function startTimer(){ stopTimer(); const t0=Date.now(); const tick=()=>{ const s=Math.floor((Date.now()-t0)/1000); $("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }; tick(); TIMER=setInterval(tick,1000); }
+  function stopTimer(){ if(TIMER){ clearInterval(TIMER); TIMER=null; } }
+
+  document.addEventListener("click",(e)=>{
+    const el=e.target.closest("[data-mat],[data-mode],[data-n]"); if(!el) return;
+    if(el.dataset.mat!==undefined){ SETUP.materia=el.dataset.mat; renderHome(); return; }
+    if(el.dataset.mode){ SETUP.mode=el.dataset.mode; document.querySelectorAll("#modeChips .chip").forEach(c=>c.classList.toggle("sel",c.dataset.mode===SETUP.mode)); return; }
+    if(el.dataset.n){ SETUP.n=parseInt(el.dataset.n,10); renderHome(); return; }
+  });
+  $("startBtn").addEventListener("click",start);
+  $("actionBtn").addEventListener("click",()=>{ if(SESS.mode!=="simulado" && !EVAL){ evaluate(); } else { advance(); } });
+  $("quitBtn").addEventListener("click",()=>{ if(confirm("Sair do treino?")){ SESS=null; show("home"); } });
+  $("againBtn").addEventListener("click",()=>show("home"));
+
+  window.__startTreino = function(bank){ BANCO = bank.slice(); renderHome(); };
+})();
+</script>
+</body>
+</html>
