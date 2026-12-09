@@ -143,7 +143,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     </section>
   </main>
 
-  <footer>Questões FGV (uso pessoal) + autorais · banco privado no Firestore · v11<br>Acesso somente com login</footer>
+  <footer>Questões FGV (uso pessoal) + autorais · banco e histórico privados no Firestore · v12<br>Acesso somente com login</footer>
 </div>
 
 
@@ -155,16 +155,49 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
 (function(){
   const $ = id => document.getElementById(id);
   const gate = $("gate"), app = $("app");
-  let fbAuth=null, fbDb=null, uid=null;
+  let fbAuth=null, fbDb=null, uid=null, histUnsub=null;
   function showGate(msg){ gate.style.display=""; app.style.display="none"; if(msg) $("gateMsg").textContent=msg; }
-  function showApp(bank){ gate.style.display="none"; app.style.display=""; if(window.__startTreino) window.__startTreino(bank); }
+  function showApp(bank){ gate.style.display="none"; app.style.display=""; if(window.__startTreino) window.__startTreino(bank); if(uid) initHistorySync(uid); }
+
+  function mergeHist(a, b){
+    const m = new Map();
+    (a || []).forEach(x => m.set(x.id + "|" + x.ts, x));
+    (b || []).forEach(x => { const k = x.id + "|" + x.ts; if(!m.has(k)) m.set(k, x); });
+    return Array.from(m.values()).sort((x, y) => (x.ts || 0) - (y.ts || 0));
+  }
+
+  function initHistorySync(uid){
+    if(histUnsub){ histUnsub(); histUnsub = null; }
+    const ref = fbDb.collection("users").doc(uid);
+    histUnsub = ref.onSnapshot((snap) => {
+      if(snap.metadata && snap.metadata.hasPendingWrites) return;
+      const d = snap.data() || {};
+      const remote = Array.isArray(d.fgvHistory) ? d.fgvHistory : [];
+      const local = (window.__treinoHistory ? window.__treinoHistory() : []);
+      const merged = mergeHist(local, remote);
+      if(JSON.stringify(merged) !== JSON.stringify(local) && window.__setTreinoHistory){
+        window.__setTreinoHistory(merged);
+      }
+      if(JSON.stringify(merged) !== JSON.stringify(remote)){
+        ref.set({fgvHistory: merged}, {merge: true}).catch(()=>{});
+      }
+    }, () => {});
+    let timer = null;
+    window.__treinoChanged = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const hist = window.__treinoHistory ? window.__treinoHistory() : [];
+        ref.set({fgvHistory: hist}, {merge: true}).catch(()=>{});
+      }, 300);
+    };
+  }
   function init(){
     const pill = $("bankPill"); if(pill) pill.textContent = "FGV";
     if(!window.FIREBASE_CONFIG || !window.firebase){ showGate("Firebase não carregou."); return; }
     if(!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
     fbAuth = firebase.auth(); fbDb = firebase.firestore();
     fbAuth.onAuthStateChanged(user => {
-      if(!user){ uid=null; $("importCard").style.display="none"; showGate(""); return; }
+      if(!user){ uid=null; if(histUnsub){ histUnsub(); histUnsub=null; } window.__treinoChanged=null; $("importCard").style.display="none"; showGate(""); return; }
       uid = user.uid;
       $("gateMsg").textContent = "Conectado como " + (user.email || "");
       fbDb.collection("bancos").doc(uid).get().then(snap => {
@@ -215,6 +248,8 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     return {history:[]};
   }
   function save(){ try{ localStorage.setItem(LS, JSON.stringify(DATA)); }catch(e){} }
+  window.__treinoHistory = () => DATA.history;
+  window.__setTreinoHistory = (hist) => { DATA.history = hist; save(); renderHome(); };
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; }
   function materias(){ const m={}; BANCO.forEach(q=>{ m[q.materia]=(m[q.materia]||0)+1; }); return Object.keys(m).sort((a,b)=>m[b]-m[a]); }
@@ -283,6 +318,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     const now=Date.now();
     SESS.answers.forEach(a=>DATA.history.push({...a, ts:now}));
     save();
+    if(window.__treinoChanged) window.__treinoChanged();
     const total=SESS.answers.length, acertos=SESS.answers.filter(a=>a.correct).length;
     let pontos=0, max=0;
     SESS.answers.forEach((a,i)=>{ const q=SESS.qs[i]; const p=q.peso||0.3; max+=p; if(a.correct) pontos+=p; });
