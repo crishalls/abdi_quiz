@@ -1759,5 +1759,510 @@ window.QUESTOES = [
     pegadinha: "Homologação = aceite formal; não é deploy nem compra.",
     fonte: "autoral",
     dificuldade: "facil"
+  },
+
+  {
+    id: "TI-INST-001",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Serviços sociais autônomos",
+    enunciado: "Nos termos da Lei nº 11.080/2004, a ABDI é:",
+    alternativas: {
+      A: "autarquia federal de regime especial",
+      B: "empresa pública de economia mista",
+      C: "serviço social autônomo, pessoa jurídica de direito privado sem fins lucrativos, de interesse coletivo e de utilidade pública",
+      D: "fundação pública de direito público",
+      E: "organização social de interesse público"
+    },
+    correta: "C",
+    comentarios: {
+      A: "Errada. Autarquia é entidade de direito público, com regime próprio; a ABDI é de direito privado.",
+      B: "Errada. Empresa pública integra a Administração Indireta e tem capital público; não é o caso.",
+      C: "Correta. É a definição do art. 1º, § 1º, da Lei nº 11.080/2004.",
+      D: "Errada. Fundação pública é outra figura, de direito público.",
+      E: "Errada. Organização social é qualificação de entidade privada sem fins lucrativos, mas não é a natureza da ABDI."
+    },
+    pegadinha: "Serviço social autônomo não é autarquia. A banca troca as naturezas jurídicas.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-INST-002",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Finalidade da ABDI",
+    enunciado: "A finalidade da ABDI, conforme a Lei nº 11.080/2004 (com a redação da Lei nº 14.440/2022), é promover a execução de políticas de:",
+    alternativas: {
+      A: "desenvolvimento industrial, inovação, transformação digital e difusão de tecnologia",
+      B: "saúde pública e assistência social",
+      C: "educação básica e formação de professores",
+      D: "segurança pública e defesa nacional",
+      E: "turismo e comércio varejista"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. É a redação atual do art. 1º da Lei nº 11.080/2004, dada pela Lei nº 14.440/2022.",
+      B: "Errada. Saúde e assistência não estão na finalidade da ABDI.",
+      C: "Errada. Educação não é a finalidade institucional da Agência.",
+      D: "Errada. Segurança e defesa são de outros órgãos.",
+      E: "Errada. Turismo e varejo não integram a finalidade legal."
+    },
+    pegadinha: "A Lei 14.440/2022 incluiu inovação, transformação digital e difusão de tecnologia na finalidade.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-INST-003",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Criação da ABDI",
+    enunciado: "A ABDI foi:",
+    alternativas: {
+      A: "criada diretamente por decreto presidencial, sem lei autorizativa",
+      B: "autorizada pela Lei nº 11.080/2004 e instituída pelo Decreto nº 5.352/2005",
+      C: "criada por emenda constitucional",
+      D: "instituída por resolução do Conselho Deliberativo",
+      E: "criada por portaria do ministério supervisor"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O decreto não cria a entidade; ele a institui com base em autorização legal.",
+      B: "Correta. A lei autorizou e o decreto instituiu o serviço social autônomo.",
+      C: "Errada. Não há emenda constitucional de criação.",
+      D: "Errada. O Conselho Deliberativo não cria a ABDI.",
+      E: "Errada. Portaria ministerial não cria serviço social autônomo."
+    },
+    pegadinha: "Lei autoriza; decreto institui. A banca troca os instrumentos.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-INST-004",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Pessoal da ABDI",
+    enunciado: "O regime jurídico do pessoal da ABDI é:",
+    alternativas: {
+      A: "estatutário, próprio de servidor público",
+      B: "celetista (CLT), com autonomia da Diretoria Executiva para contratação e administração",
+      C: "comissionado, sem vínculo permanente",
+      D: "temporário, sem necessidade de edital",
+      E: "militar"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O pessoal não é regido pelo estatuto dos servidores públicos.",
+      B: "Correta. O contrato de gestão assegura autonomia para contratação sob CLT (art. 11, § 1º).",
+      C: "Errada. Não é regime de comissão.",
+      D: "Errada. A seleção é precedida de edital publicado no DOU (art. 11, § 2º).",
+      E: "Errada. Não há regime militar."
+    },
+    pegadinha: "A autonomia é para contratar sob CLT, mas a seleção exige edital no DOU.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+
+  {
+    id: "TI-INST-005",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Órgãos de direção",
+    enunciado: "São órgãos de direção da ABDI:",
+    alternativas: {
+      A: "Conselho Deliberativo, Conselho Fiscal e Diretoria Executiva",
+      B: "Assembleia Geral, Conselho de Administração e Diretoria",
+      C: "Conselho Deliberativo e Conselho de Ética",
+      D: "Presidência, ministério supervisor e Tribunal de Contas da União",
+      E: "Ouvidoria, Auditoria e Corregedoria"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. É o art. 2º da Lei nº 11.080/2004 e o art. 6º do Estatuto.",
+      B: "Errada. Estrutura típica de sociedade anônima, não da ABDI.",
+      C: "Errada. O Conselho de Ética não é órgão de direção previsto.",
+      D: "Errada. Ministério e TCU são órgãos externos de supervisão/controle.",
+      E: "Errada. Ouvidoria, auditoria e corregedoria não são órgãos de direção."
+    },
+    pegadinha: "A ABDI tem três órgãos: CD, CF e DIREX.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-INST-006",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Conselho Deliberativo",
+    enunciado: "O Conselho Deliberativo da ABDI é composto por:",
+    alternativas: {
+      A: "15 conselheiros, sendo 8 representantes do Poder Executivo e 7 de entidades privadas",
+      B: "3 conselheiros, sendo 2 do Executivo e 1 da sociedade civil",
+      C: "15 conselheiros, todos do Poder Executivo",
+      D: "7 conselheiros, todos de entidades privadas",
+      E: "5 conselheiros, sendo 3 do Executivo e 2 da sociedade civil"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Art. 2º, II, e art. 3º da Lei nº 11.080/2004; art. 5º do Decreto nº 5.352/2005.",
+      B: "Errada. Essa é a composição do Conselho Fiscal.",
+      C: "Errada. Há representantes de entidades privadas.",
+      D: "Errada. Há representantes do Poder Executivo.",
+      E: "Errada. O número e a composição não correspondem à lei."
+    },
+    pegadinha: "CD = 15 (8 governo + 7 privadas); CF = 3 (2 governo + 1 sociedade civil).",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-INST-007",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Diretoria Executiva",
+    enunciado: "A Diretoria Executiva da ABDI é composta por:",
+    alternativas: {
+      A: "1 Presidente e 2 Diretores, escolhidos e nomeados pelo Presidente da República, com mandato de 4 anos",
+      B: "3 Diretores eleitos pelo Conselho Deliberativo, com mandato de 2 anos",
+      C: "1 Presidente e 4 Diretores, com mandato de 2 anos",
+      D: "5 membros indicados pelas entidades privadas",
+      E: "1 Presidente e 2 Diretores, com mandato de 2 anos, vedada a recondução"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Art. 2º, I, e art. 6º da Lei nº 11.080/2004; art. 9º do Decreto nº 5.352/2005.",
+      B: "Errada. Não são eleitos pelo CD nem têm mandato de 2 anos.",
+      C: "Errada. São 2 Diretores, não 4.",
+      D: "Errada. Não são indicados pelas entidades privadas.",
+      E: "Errada. O mandato é de 4 anos."
+    },
+    pegadinha: "DIREX: 3 membros, 4 anos, nomeados pelo Presidente da República.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-INST-008",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Controle externo",
+    enunciado: "Em relação à ABDI, compete ao Tribunal de Contas da União:",
+    alternativas: {
+      A: "fiscalizar a execução do contrato de gestão e determinar a adoção de medidas para corrigir falhas ou irregularidades",
+      B: "nomear o Presidente da ABDI",
+      C: "aprovar o Estatuto Social",
+      D: "fixar a remuneração dos empregados",
+      E: "celebrar o contrato de gestão"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Art. 14 da Lei nº 11.080/2004.",
+      B: "Errada. A nomeação é do Presidente da República.",
+      C: "Errada. O Estatuto é aprovado pelo Conselho Deliberativo.",
+      D: "Errada. A remuneração é fixada conforme o contrato de gestão e a Diretoria.",
+      E: "Errada. O contrato de gestão é celebrado com o ministério supervisor."
+    },
+    pegadinha: "TCU fiscaliza o contrato de gestão; não nomeia nem aprova estatuto.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+
+  {
+    id: "TI-INST-009",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Licitações — princípios",
+    enunciado: "O Regulamento de Licitações e Contratos da ABDI estabelece que as contratações serão processadas e julgadas em conformidade com os princípios da:",
+    alternativas: {
+      A: "legalidade, impessoalidade, moralidade, igualdade, publicidade e eficiência",
+      B: "livre concorrência e lucratividade",
+      C: "sigilosidade e discricionariedade",
+      D: "hierarquia e unidade de comando",
+      E: "informalidade e celeridade, sem publicidade"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Art. 2º do Regulamento de Licitações e Contratos.",
+      B: "Errada. Lucratividade não é princípio da licitação.",
+      C: "Errada. Publicidade é princípio, não sigilo.",
+      D: "Errada. Não são os princípios do regime licitatório.",
+      E: "Errada. A publicidade é exigida."
+    },
+    pegadinha: "A banca troca 'eficiência' por 'lucratividade' e 'publicidade' por 'sigilo'.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-INST-010",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Licitações — modalidades",
+    enunciado: "São modalidades de licitação previstas no Regulamento da ABDI:",
+    alternativas: {
+      A: "concorrência, convite, concurso, leilão e pregão",
+      B: "tomada de preços, convite e concurso",
+      C: "apenas pregão e concorrência",
+      D: "dispensa e inexigibilidade",
+      E: "contrato, convênio e acordo"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Art. 6º do Regulamento.",
+      B: "Errada. Tomada de preços não está na lista.",
+      C: "Errada. Há outras modalidades.",
+      D: "Errada. Dispensa e inexigibilidade são hipóteses de não licitar, não modalidades.",
+      E: "Errada. Contrato, convênio e acordo são instrumentos, não modalidades."
+    },
+    pegadinha: "Dispensa e inexigibilidade não são modalidades. A banca mistura.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-INST-011",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Dispensa x inexigibilidade",
+    enunciado: "A diferença entre dispensa e inexigibilidade de licitação é que:",
+    alternativas: {
+      A: "na dispensa há competição possível, mas a lei autoriza a não licitar; na inexigibilidade a competição é inviável",
+      B: "são sinônimos",
+      C: "na dispensa a competição é inviável; na inexigibilidade há competição possível",
+      D: "ambas dependem de autorização do TCU",
+      E: "ambas são modalidades de licitação"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Na dispensa a competição é possível, mas a lei dispensa; na inexigibilidade ela é inviável.",
+      B: "Errada. São institutos distintos.",
+      C: "Errada. Inverte os conceitos.",
+      D: "Errada. Não dependem de autorização do TCU.",
+      E: "Errada. Não são modalidades."
+    },
+    pegadinha: "Dispensa = competição possível, lei autoriza; inexigibilidade = competição inviável.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-INST-012",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Licitações — habilitação",
+    enunciado: "A habilitação do licitante no Regulamento da ABDI compreende, entre outras, as seguintes dimensões:",
+    alternativas: {
+      A: "jurídica, técnica, econômico-financeira e regularidade fiscal",
+      B: "apenas jurídica e técnica",
+      C: "apenas financeira",
+      D: "política, ideológica e social",
+      E: "comercial e publicitária"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. São as dimensões previstas no capítulo de habilitação.",
+      B: "Errada. Faltam as dimensões econômico-financeira e fiscal.",
+      C: "Errada. A habilitação não se limita à financeira.",
+      D: "Errada. Não são dimensões de habilitação.",
+      E: "Errada. Não são dimensões de habilitação."
+    },
+    pegadinha: "Habilitação: jurídica, técnica, econômico-financeira e regularidade fiscal.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+
+  {
+    id: "TI-INST-013",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Convênios — conceito",
+    enunciado: "Nos termos do Regulamento de Convênios da ABDI, o convênio é instrumento para:",
+    alternativas: {
+      A: "execução de projetos ou ações de interesse recíproco, em regime de mútua cooperação, com transferência de recursos",
+      B: "compra de bens pela ABDI",
+      C: "contratação de obras públicas",
+      D: "aplicação de sanção administrativa",
+      E: "alienação de bens"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Art. 1º do Regulamento de Convênios.",
+      B: "Errada. Compra é contratação, não convênio.",
+      C: "Errada. Obra pública é objeto de licitação/contrato.",
+      D: "Errada. Sanção é medida punitiva.",
+      E: "Errada. Alienação é venda de bens."
+    },
+    pegadinha: "Convênio = mútua cooperação + interesse recíproco + transferência de recursos.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-INST-014",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Convênios — plano de trabalho",
+    enunciado: "O plano de trabalho do convênio deve conter, entre outros elementos:",
+    alternativas: {
+      A: "objeto, metas, etapas de execução, custos, cronograma de desembolso e contrapartidas",
+      B: "apenas o valor total",
+      C: "apenas o nome do convenente",
+      D: "apenas o prazo de vigência",
+      E: "apenas a logomarca"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. É a definição de plano de trabalho no Regulamento.",
+      B: "Errada. O valor é só um dos elementos.",
+      C: "Errada. O plano é bem mais completo.",
+      D: "Errada. O prazo é um elemento, não o único.",
+      E: "Errada. Logomarca não é elemento do plano."
+    },
+    pegadinha: "Plano de trabalho = objeto, metas, etapas, custos, cronograma e contrapartidas.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-INST-015",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Convênios — vedação",
+    enunciado: "É vedada a celebração de convênio com proponente:",
+    alternativas: {
+      A: "inadimplente com obrigações pactuadas com a ABDI em instrumento anterior",
+      B: "que tenha sede em outro estado",
+      C: "que seja pessoa jurídica sem fins lucrativos",
+      D: "que apresente contrapartida",
+      E: "que tenha plano de trabalho"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Art. 5º do Regulamento.",
+      B: "Errada. A sede não impede a celebração.",
+      C: "Errada. Entidades sem fins lucrativos podem celebrar.",
+      D: "Errada. A contrapartida é prevista, não vedada.",
+      E: "Errada. O plano de trabalho é exigido."
+    },
+    pegadinha: "Inadimplência com a ABDI impede novo convênio.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-INST-016",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Convênios — prestação de contas",
+    enunciado: "A prestação de contas do convênio é responsabilidade:",
+    alternativas: {
+      A: "do convenente/executor, nos prazos e na forma definidos no regulamento e no plano de trabalho",
+      B: "apenas do interveniente",
+      C: "apenas do patrocinado",
+      D: "do Tribunal de Contas da União, diretamente",
+      E: "da ABDI, exclusivamente"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. O convenente/executor responde pela execução e pela prestação de contas.",
+      B: "Errada. O interveniente não é o responsável principal.",
+      C: "Errada. O patrocinado tem outra posição.",
+      D: "Errada. O TCU faz controle externo, não a prestação de contas do convênio.",
+      E: "Errada. A ABDI é a concedente, não a executora."
+    },
+    pegadinha: "Quem executa presta contas: convenente/executor.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+
+  {
+    id: "TI-INST-017",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Ética — aplicabilidade",
+    enunciado: "O Regulamento de Ética e Conduta da ABDI aplica-se a:",
+    alternativas: {
+      A: "conselheiros, dirigentes, empregados, estagiários, menores aprendizes e prestadores de serviços",
+      B: "apenas aos empregados celetistas",
+      C: "apenas aos membros do Conselho Deliberativo",
+      D: "apenas aos fornecedores",
+      E: "apenas à Diretoria Executiva"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Art. 2º do Regulamento de Ética e Conduta.",
+      B: "Errada. O alcance é maior.",
+      C: "Errada. Não se limita aos conselheiros.",
+      D: "Errada. Fornecedores são abrangidos por exigência contratual, mas não só eles.",
+      E: "Errada. Não se limita à DIREX."
+    },
+    pegadinha: "O regulamento alcança conselheiros, dirigentes, empregados, estagiários, aprendizes e prestadores.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-INST-018",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Ética — brindes e presentes",
+    enunciado: "Segundo o Regulamento de Ética e Conduta da ABDI, o colaborador pode receber:",
+    alternativas: {
+      A: "brindes promocionais sem valor comercial, como material de escritório e camisetas",
+      B: "qualquer presente de valor elevado, desde que não haja contrapartida",
+      C: "dinheiro em espécie",
+      D: "viagens e hospedagens de fornecedores",
+      E: "qualquer vantagem, desde que comunicada ao superior"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. O art. 15 admite brindes promocionais sem valor comercial.",
+      B: "Errada. Presentes de valor elevado são vedados.",
+      C: "Errada. Dinheiro em espécie é vedado.",
+      D: "Errada. Viagens e hospedagens de fornecedores não são brindes promocionais.",
+      E: "Errada. Comunicar não torna qualquer vantagem lícita."
+    },
+    pegadinha: "Só brinde promocional sem valor comercial. A banca tenta liberar 'presentes' maiores.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-INST-019",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Ética — conflito de interesses",
+    enunciado: "Ao identificar situação que possa caracterizar conflito de interesses, o colaborador deve:",
+    alternativas: {
+      A: "comunicar ao superior hierárquico",
+      B: "resolver sozinho, sem comunicar",
+      C: "aceitar a vantagem, se for pequena",
+      D: "comunicar apenas ao fornecedor",
+      E: "aguardar a manifestação do Tribunal de Contas da União"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. É dever previsto no Regulamento de Ética.",
+      B: "Errada. A situação deve ser comunicada.",
+      C: "Errada. A vantagem não se torna lícita por ser pequena.",
+      D: "Errada. O fornecedor não é o canal adequado.",
+      E: "Errada. O TCU não atua nesse fluxo interno."
+    },
+    pegadinha: "Conflito de interesses se comunica ao superior hierárquico.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-INST-020",
+    area: "institucional",
+    bloco: "Institucional",
+    tema: "Ética — doações e patrocínios",
+    enunciado: "Segundo o Regulamento de Ética e Conduta, as doações e contribuições de patrocínio devem:",
+    alternativas: {
+      A: "seguir regulamento próprio, para garantir a lisura das ações e o uso do recurso público",
+      B: "ser aceitas livremente, sem regra",
+      C: "ser feitas apenas por conselheiros",
+      D: "ser vedadas em qualquer hipótese",
+      E: "ser aprovadas apenas pelo fornecedor"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. Art. 11 do Regulamento de Ética.",
+      B: "Errada. Há regulamento próprio.",
+      C: "Errada. Não é restrição a conselheiros.",
+      D: "Errada. Não são vedadas em absoluto.",
+      E: "Errada. O fornecedor não aprova."
+    },
+    pegadinha: "Doações e patrocínios seguem regulamento próprio.",
+    fonte: "autoral",
+    dificuldade: "facil"
   }
 ];
