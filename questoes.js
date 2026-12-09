@@ -504,5 +504,507 @@ window.QUESTOES = [
     pegadinha: "DELETE (linhas, com WHERE), TRUNCATE (todas as linhas, sem WHERE) e DROP (tabela inteira). A banca mistura.",
     fonte: "autoral",
     dificuldade: "facil"
+  },
+
+  {
+    id: "TI-API-001",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "REST — métodos HTTP",
+    enunciado: "Em uma API REST, o método HTTP adequado para atualizar parcialmente um recurso é:",
+    alternativas: {
+      A: "GET",
+      B: "POST",
+      C: "PUT",
+      D: "PATCH",
+      E: "DELETE"
+    },
+    correta: "D",
+    comentarios: {
+      A: "Errada. GET é usado para consultar e não deve alterar o recurso.",
+      B: "Errada. POST é usado para criar recursos (ou operações não idempotentes).",
+      C: "Errada. PUT substitui o recurso por inteiro, não faz atualização parcial.",
+      D: "Correta. PATCH aplica alterações parciais ao recurso.",
+      E: "Errada. DELETE remove o recurso."
+    },
+    pegadinha: "PUT substitui o recurso inteiro; PATCH altera só os campos enviados. A banca troca os dois.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-API-002",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "HTTP — status codes",
+    enunciado: "O código de status HTTP 201 indica:",
+    alternativas: {
+      A: "Requisição bem-sucedida, sem conteúdo no corpo",
+      B: "Recurso criado com sucesso",
+      C: "Falha de autenticação",
+      D: "Recurso não encontrado",
+      E: "Erro interno do servidor"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Sucesso sem conteúdo é 204 (No Content).",
+      B: "Correta. 201 (Created) indica que um novo recurso foi criado.",
+      C: "Errada. Falha de autenticação é 401.",
+      D: "Errada. Recurso não encontrado é 404.",
+      E: "Errada. Erro interno é 500."
+    },
+    pegadinha: "201 (criado) x 200 (ok) x 204 (sem conteúdo). A banca troca os três.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-API-003",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "Idempotência",
+    enunciado: "Entre os métodos HTTP abaixo, o que é idempotente por definição — podendo ser repetido sem alterar o resultado além da primeira execução — é:",
+    alternativas: {
+      A: "POST",
+      B: "PUT",
+      C: "PATCH",
+      D: "CONNECT",
+      E: "Nenhum método HTTP é idempotente"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. POST não é idempotente: repetir pode criar vários recursos.",
+      B: "Correta. PUT é idempotente: repetir a mesma requisição mantém o mesmo estado final.",
+      C: "Errada. PATCH pode não ser idempotente, dependendo da operação aplicada.",
+      D: "Errada. CONNECT estabelece túnel; não é o exemplo clássico de idempotência.",
+      E: "Errada. GET, PUT e DELETE são idempotentes por definição."
+    },
+    pegadinha: "DELETE também é idempotente. A banca costuma cobrar PUT e DELETE como idempotentes, e POST como não.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-API-004",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "REST x SOAP",
+    enunciado: "Uma característica típica de APIs REST é:",
+    alternativas: {
+      A: "uso obrigatório de XML e WSDL",
+      B: "comunicação baseada em recursos e verbos HTTP",
+      C: "protocolo proprietário que dispensa o HTTP",
+      D: "manutenção de estado de sessão no servidor por padrão",
+      E: "impossibilidade de usar cache"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. XML e WSDL são típicos de SOAP.",
+      B: "Correta. REST modela recursos identificados por URI e manipulados por verbos HTTP.",
+      C: "Errada. REST usa normalmente HTTP e padrões abertos.",
+      D: "Errada. REST é stateless: o estado fica no cliente.",
+      E: "Errada. REST permite e incentiva o uso de cache HTTP."
+    },
+    pegadinha: "A banca descreve SOAP e chama de REST. WSDL e XML são a pista do SOAP.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-API-005",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "JSON",
+    enunciado: "Sobre o JSON, é correto afirmar que:",
+    alternativas: {
+      A: "é um formato binário compactado",
+      B: "permite comentários nativamente",
+      C: "é um formato textual de troca de dados baseado em pares chave-valor",
+      D: "exige um schema XSD para ser válido",
+      E: "só aceita arrays como estrutura raiz"
+    },
+    correta: "C",
+    comentarios: {
+      A: "Errada. JSON é texto, não binário.",
+      B: "Errada. O JSON padrão não permite comentários.",
+      C: "Correta. JSON representa dados em objetos (chave-valor) e arrays, em formato textual.",
+      D: "Errada. XSD é do XML; JSON pode ter JSON Schema, mas não é obrigatório.",
+      E: "Errada. A raiz pode ser objeto ou array."
+    },
+    pegadinha: "A banca confunde JSON com XML e inventa 'comentários' e 'XSD'.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-API-006",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "HTTP x HTTPS",
+    enunciado: "O HTTPS difere do HTTP principalmente por:",
+    alternativas: {
+      A: "utilizar UDP em vez de TCP",
+      B: "adicionar uma camada de segurança (TLS) sobre o HTTP",
+      C: "não permitir cache",
+      D: "usar XML obrigatoriamente",
+      E: "ser sempre mais rápido"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. HTTPS usa TCP, como o HTTP.",
+      B: "Correta. HTTPS é HTTP sobre TLS, garantindo confidencialidade e integridade.",
+      C: "Errada. HTTPS permite cache normalmente.",
+      D: "Errada. O formato do conteúdo é independente do HTTPS.",
+      E: "Errada. O handshake pode até adicionar latência."
+    },
+    pegadinha: "HTTPS não é 'outro protocolo': é o HTTP com TLS.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-API-007",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "HTTP — status codes",
+    enunciado: "O código 401 (Unauthorized) indica:",
+    alternativas: {
+      A: "ausência de autenticação ou credenciais inválidas",
+      B: "usuário autenticado, mas sem permissão para o recurso",
+      C: "recurso não encontrado",
+      D: "erro interno do servidor",
+      E: "recurso criado com sucesso"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. 401 indica que a requisição não foi autenticada ou as credenciais são inválidas.",
+      B: "Errada. Esse é o 403 (Forbidden).",
+      C: "Errada. Recurso não encontrado é 404.",
+      D: "Errada. Erro interno é 500.",
+      E: "Errada. Criação é 201."
+    },
+    pegadinha: "401 = não autenticado; 403 = autenticado sem permissão. A banca inverte.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-API-008",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "JWT",
+    enunciado: "Sobre o JWT (JSON Web Token), é correto afirmar que:",
+    alternativas: {
+      A: "o payload é criptografado por padrão",
+      B: "é composto por header, payload e assinatura, codificados em Base64URL",
+      C: "não pode ser usado em APIs REST",
+      D: "substitui o HTTPS",
+      E: "é um formato binário proprietário"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. O payload é apenas codificado em Base64URL, não criptografado.",
+      B: "Correta. O JWT tem três partes: header, payload e signature.",
+      C: "Errada. É muito usado em APIs REST para autenticação/autorização.",
+      D: "Errada. JWT não substitui o HTTPS; são camadas diferentes.",
+      E: "Errada. JWT é textual (Base64URL), não binário."
+    },
+    pegadinha: "JWT é assinado, não criptografado. Nunca coloque dado sensível no payload.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-API-009",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "CORS",
+    enunciado: "Em aplicações web, o CORS é um mecanismo que:",
+    alternativas: {
+      A: "criptografa as requisições entre cliente e servidor",
+      B: "controla quais origens podem acessar recursos de outra origem",
+      C: "substitui a autenticação por token",
+      D: "impede ataques de SQL injection",
+      E: "compacta as respostas HTTP"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. Criptografia é papel do TLS/HTTPS.",
+      B: "Correta. CORS define, por cabeçalhos HTTP, quais origens o navegador pode acessar.",
+      C: "Errada. CORS não autentica usuários.",
+      D: "Errada. SQL injection é mitigada com prepared statements e validação.",
+      E: "Errada. Compactação é feita por gzip/brotli."
+    },
+    pegadinha: "CORS é aplicado pelo navegador, não pelo servidor. E o preflight é um OPTIONS.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-API-010",
+    area: "especifica",
+    bloco: "APIs e Integração",
+    tema: "Documentação de APIs",
+    enunciado: "O OpenAPI (Swagger) é utilizado para:",
+    alternativas: {
+      A: "descrever e documentar APIs REST",
+      B: "criptografar os dados da API",
+      C: "substituir o protocolo HTTP",
+      D: "gerenciar o banco de dados",
+      E: "compilar código Java"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. OpenAPI é uma especificação para descrever APIs REST (endpoints, parâmetros, respostas).",
+      B: "Errada. Criptografia é TLS/HTTPS.",
+      C: "Errada. OpenAPI descreve a API; não substitui o HTTP.",
+      D: "Errada. Banco de dados é outro assunto.",
+      E: "Errada. Compilação é papel do JDK."
+    },
+    pegadinha: "Swagger é o conjunto de ferramentas; OpenAPI é a especificação.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+
+  {
+    id: "TI-LW-001",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "Orientação a objetos",
+    enunciado: "Na orientação a objetos, o princípio que consiste em esconder o estado interno do objeto e expor apenas o necessário por meio de métodos é:",
+    alternativas: {
+      A: "Herança",
+      B: "Polimorfismo",
+      C: "Encapsulamento",
+      D: "Abstração",
+      E: "Composição"
+    },
+    correta: "C",
+    comentarios: {
+      A: "Errada. Herança é reaproveitamento de características entre classes.",
+      B: "Errada. Polimorfismo permite tratar objetos diferentes por uma mesma interface.",
+      C: "Correta. Encapsulamento protege o estado interno e controla o acesso pelos métodos.",
+      D: "Errada. Abstração é focar no essencial; o ato de esconder o estado é encapsulamento.",
+      E: "Errada. Composição é ter objetos de outras classes como partes."
+    },
+    pegadinha: "Abstração e encapsulamento parecem iguais. Encapsulamento é 'esconder o estado'; abstração é 'modelar o essencial'.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-LW-002",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "Java",
+    enunciado: "Em Java, o bytecode gerado pela compilação é executado pela:",
+    alternativas: {
+      A: "JVM",
+      B: "JDK",
+      C: "JRE",
+      D: "CLR",
+      E: "V8"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. A JVM (Java Virtual Machine) executa o bytecode.",
+      B: "Errada. O JDK é o kit de desenvolvimento (compilador + ferramentas).",
+      C: "Errada. O JRE é o ambiente de execução, que inclui a JVM e bibliotecas.",
+      D: "Errada. CLR é o runtime do .NET.",
+      E: "Errada. V8 é o motor JavaScript do Chrome/Node."
+    },
+    pegadinha: "JDK contém o JRE, que contém a JVM. Quem executa o bytecode é a JVM.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-LW-003",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "Java",
+    enunciado: "Em Java, para concatenar strings repetidamente dentro de um laço, a prática recomendada é usar:",
+    alternativas: {
+      A: "String com o operador +",
+      B: "StringBuilder",
+      C: "int",
+      D: "ArrayList",
+      E: "Scanner"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. String é imutável; o + cria novos objetos a cada concatenação.",
+      B: "Correta. StringBuilder é mutável e evita a criação excessiva de objetos.",
+      C: "Errada. int é tipo numérico.",
+      D: "Errada. ArrayList é coleção, não otimização de concatenação.",
+      E: "Errada. Scanner é para leitura de entrada."
+    },
+    pegadinha: "A banca explora o custo do String imutável em laços.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-LW-004",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "PHP",
+    enunciado: "Em PHP, a forma recomendada de acessar banco de dados com prepared statements é por meio de:",
+    alternativas: {
+      A: "funções mysql_*",
+      B: "PDO (ou mysqli)",
+      C: "GD",
+      D: "cURL",
+      E: "SimpleXML"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. As funções mysql_* estão obsoletas e foram removidas.",
+      B: "Correta. PDO (ou mysqli) suporta prepared statements e evita SQL injection.",
+      C: "Errada. GD é biblioteca de imagens.",
+      D: "Errada. cURL é para requisições HTTP.",
+      E: "Errada. SimpleXML é para XML."
+    },
+    pegadinha: "Prepared statements são a defesa contra SQL injection; mysql_* é legado.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-LW-005",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "JavaScript",
+    enunciado: "Em JavaScript moderno, a declaração que cria uma variável de escopo de bloco e que não permite reatribuição é:",
+    alternativas: {
+      A: "var",
+      B: "let",
+      C: "const",
+      D: "function",
+      E: "class"
+    },
+    correta: "C",
+    comentarios: {
+      A: "Errada. var tem escopo de função e permite reatribuição.",
+      B: "Errada. let tem escopo de bloco, mas permite reatribuição.",
+      C: "Correta. const tem escopo de bloco e não permite reatribuição (embora objetos possam ser mutados).",
+      D: "Errada. function declara função.",
+      E: "Errada. class declara classe."
+    },
+    pegadinha: "const não torna o objeto imutável: impede reatribuir a variável, mas o conteúdo pode mudar.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-LW-006",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "JavaScript assíncrono",
+    enunciado: "Em JavaScript, async/await é utilizado para:",
+    alternativas: {
+      A: "criar threads no navegador",
+      B: "trabalhar com código assíncrono de forma mais legível, com base em Promises",
+      C: "compilar TypeScript",
+      D: "manipular o DOM",
+      E: "definir estilos CSS"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. JavaScript não cria threads dessa forma; o modelo é baseado em event loop.",
+      B: "Correta. async/await é açúcar sintático sobre Promises, tornando o código assíncrono mais legível.",
+      C: "Errada. Compilação de TypeScript é feita pelo tsc.",
+      D: "Errada. DOM é manipulado por APIs específicas.",
+      E: "Errada. Estilos são definidos em CSS."
+    },
+    pegadinha: "async/await não é paralelismo: é syntactical sugar sobre Promises.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-LW-007",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "Node.js",
+    enunciado: "Uma característica do Node.js é:",
+    alternativas: {
+      A: "execução single-thread com event loop e I/O não bloqueante",
+      B: "multithreading com uma thread por requisição",
+      C: "executar apenas no navegador",
+      D: "não suportar JavaScript",
+      E: "ser um banco de dados relacional"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. O Node executa JavaScript em uma thread principal com event loop e I/O assíncrono.",
+      B: "Errada. O modelo não é uma thread por requisição.",
+      C: "Errada. Node roda no servidor (fora do navegador).",
+      D: "Errada. Node executa JavaScript.",
+      E: "Errada. Node é runtime, não banco de dados."
+    },
+    pegadinha: "Node usa um pool interno para algumas operações, mas o JavaScript roda em uma thread com event loop.",
+    fonte: "autoral",
+    dificuldade: "media"
+  },
+  {
+    id: "TI-LW-008",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "HTML5",
+    enunciado: "Qual elemento HTML5 é mais adequado para representar o conteúdo principal da página?",
+    alternativas: {
+      A: "<div>",
+      B: "<main>",
+      C: "<span>",
+      D: "<table>",
+      E: "<font>"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. <div> é um contêiner genérico, sem significado semântico.",
+      B: "Correta. <main> indica o conteúdo principal do documento.",
+      C: "Errada. <span> é um contêiner inline genérico.",
+      D: "Errada. <table> é para dados tabulares.",
+      E: "Errada. <font> é obsoleto."
+    },
+    pegadinha: "HTML5 semântico: header, nav, main, section, article, aside, footer.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-LW-009",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "CSS",
+    enunciado: "No modelo de caixa do CSS, a propriedade que adiciona espaço interno entre o conteúdo e a borda é:",
+    alternativas: {
+      A: "margin",
+      B: "padding",
+      C: "border",
+      D: "outline",
+      E: "gap"
+    },
+    correta: "B",
+    comentarios: {
+      A: "Errada. margin é o espaço externo, entre a borda e os outros elementos.",
+      B: "Correta. padding é o espaço interno, entre o conteúdo e a borda.",
+      C: "Errada. border é a borda em si.",
+      D: "Errada. outline é uma linha externa à borda.",
+      E: "Errada. gap é o espaçamento em flex/grid."
+    },
+    pegadinha: "Padding = dentro; margin = fora. A banca troca.",
+    fonte: "autoral",
+    dificuldade: "facil"
+  },
+  {
+    id: "TI-LW-010",
+    area: "especifica",
+    bloco: "Linguagens e Web",
+    tema: "CSS responsivo",
+    enunciado: "Para aplicar estilos diferentes conforme o tamanho da tela, utiliza-se:",
+    alternativas: {
+      A: "@media",
+      B: "@import",
+      C: "@keyframes",
+      D: "@font-face",
+      E: "@supports"
+    },
+    correta: "A",
+    comentarios: {
+      A: "Correta. @media define media queries para diferentes tamanhos/telas.",
+      B: "Errada. @import importa folhas de estilo.",
+      C: "Errada. @keyframes define animações.",
+      D: "Errada. @font-face carrega fontes.",
+      E: "Errada. @supports testa suporte a propriedades CSS."
+    },
+    pegadinha: "Responsividade = media queries (@media), não @supports.",
+    fonte: "autoral",
+    dificuldade: "facil"
   }
 ];
