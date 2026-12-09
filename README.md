@@ -13,6 +13,20 @@ App estático (PWA), funciona offline e pode ser instalado no celular.
 
 O progresso fica salvo no `localStorage` do navegador.
 
+## Sincronização entre aparelhos (Firebase)
+
+O app sincroniza o progresso entre celular e computador via **Firebase Auth (Google) + Firestore**.
+
+1. No console do Firebase: ative **Authentication → Google**.
+2. Crie o **Firestore Database** (modo produção).
+3. Em **Authentication → Settings → Authorized domains**, adicione `crishalls.github.io` (e `localhost`, se for testar).
+4. Em **Firestore → Rules**, cole o conteúdo de [`firestore.rules`](firestore.rules).
+5. No app, toque em **Entrar com Google** nos dois aparelhos, com a mesma conta.
+
+O que sincroniza: histórico de respostas, erros e dias. O merge é feito por `id + timestamp`, sem duplicar. Funciona offline e envia quando a conexão volta.
+
+A configuração em `firebase-config.js` é pública (as chaves do Firebase Web não são segredo). A proteção é feita pelas regras do Firestore.
+
 ## Estrutura
 
 ```
