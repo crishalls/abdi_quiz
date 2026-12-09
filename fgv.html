@@ -168,11 +168,11 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       if(!user){ uid=null; $("importCard").style.display="none"; showGate(""); return; }
       uid = user.uid;
       $("gateMsg").textContent = "Conectado como " + (user.email || "");
-      fbDb.collection("users").doc(uid).get().then(snap => {
+      fbDb.collection("bancos").doc(uid).get().then(snap => {
         const d = snap.data() || {};
-        if(Array.isArray(d.fgv) && d.fgv.length){ showApp(d.fgv); }
+        if(Array.isArray(d.questoes) && d.questoes.length){ showApp(d.questoes); }
         else { $("importCard").style.display=""; showGate("Banco ainda não importado."); }
-      }).catch(e => showGate("Erro ao ler o banco: " + e.message));
+      }).catch(e => showGate("Erro ao ler o banco: " + e.message + " — publique as regras do Firestore."));
     });
     $("loginBtn").onclick = () => {
       const p = new firebase.auth.GoogleAuthProvider();
@@ -189,7 +189,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
         try{
           const bank = JSON.parse(r.result);
           if(!Array.isArray(bank) || !bank.length) throw new Error("JSON inválido");
-          fbDb.collection("users").doc(uid).set({fgv: bank}, {merge:true})
+          fbDb.collection("bancos").doc(uid).set({questoes: bank})
             .then(()=>{ showApp(bank); })
             .catch(e=>{ $("importMsg").textContent = "Erro: " + e.message; });
         }catch(e){ $("importMsg").textContent = "Erro: " + e.message; }
