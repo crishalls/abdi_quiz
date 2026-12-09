@@ -144,7 +144,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     </section>
   </main>
 
-  <footer>Questões FGV (uso pessoal) + autorais · banco privado no Firestore · v8<br>Acesso somente com login</footer>
+  <footer>Questões FGV (uso pessoal) + autorais · banco privado no Firestore · v9<br>Acesso somente com login</footer>
 </div>
 
 
@@ -208,7 +208,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   const $ = id => document.getElementById(id);
   const LS = "treino_abdi_v1";
   let DATA = load();
-  let SESS = null, SEL = null, EVAL = false, TIMER = null;
+  let SESS = null, SEL = null, EVAL = false, TIMER = null, remaining = 0, countdown = false;
   let SETUP = { materia: "Todas", mode: "treino", n: 10 };
 
   function load(){
@@ -244,6 +244,8 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     if(!pool.length) return;
     SESS = { mode: SETUP.mode, qs: shuffle(pool).slice(0, Math.min(SETUP.n, pool.length)), i:0, answers:[], start:Date.now() };
     SEL = null; EVAL = false;
+    countdown = SETUP.mode === "simulado";
+    remaining = countdown ? Math.round(SESS.qs.length * 3.5 * 60) : 0;
     show("quiz"); startTimer(); renderQ();
   }
 
@@ -283,9 +285,11 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     SESS.answers.forEach(a=>DATA.history.push({...a, ts:now}));
     save();
     const total=SESS.answers.length, acertos=SESS.answers.filter(a=>a.correct).length;
+    let pontos=0, max=0;
+    SESS.answers.forEach((a,i)=>{ const q=SESS.qs[i]; const p=q.peso||0.3; max+=p; if(a.correct) pontos+=p; });
     const pct=Math.round(acertos*100/total);
     $("resPct").textContent=pct+"%";
-    $("resMsg").textContent=acertos+" de "+total+" acertos";
+    $("resMsg").textContent=acertos+" de "+total+" acertos · "+pontos.toFixed(2).replace(".",",")+" / "+max.toFixed(2).replace(".",",")+" pontos";
     $("revList").innerHTML=SESS.answers.map((a,i)=>{
       const q=SESS.qs[i];
       return '<div class="rev"><div class="h"><span class="badge '+(a.correct?"ok":"no")+'">'+(a.correct?"✓":"✗")+'</span>Q'+(i+1)+' · '+esc(q.materia)+'</div>'+
@@ -295,7 +299,23 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     }).join("");
     show("result");
   }
-  function startTimer(){ stopTimer(); const t0=Date.now(); const tick=()=>{ const s=Math.floor((Date.now()-t0)/1000); $("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }; tick(); TIMER=setInterval(tick,1000); }
+  function updateTimer(){
+    if(!countdown) return;
+    const m=Math.floor(Math.max(0,remaining)/60), s=Math.max(0,remaining)%60;
+    const el=$("timer"); el.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+    el.classList.toggle("low", remaining <= 300);
+  }
+  function startTimer(){
+    stopTimer();
+    if(countdown){
+      updateTimer();
+      TIMER=setInterval(()=>{ remaining--; updateTimer(); if(remaining<=0){ stopTimer(); finish(); } },1000);
+    } else {
+      const t0=Date.now();
+      const tick=()=>{ const s=Math.floor((Date.now()-t0)/1000); $("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+      tick(); TIMER=setInterval(tick,1000);
+    }
+  }
   function stopTimer(){ if(TIMER){ clearInterval(TIMER); TIMER=null; } }
 
   document.addEventListener("click",(e)=>{
@@ -309,7 +329,15 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   $("quitBtn").addEventListener("click",()=>{ if(confirm("Sair do treino?")){ SESS=null; show("home"); } });
   $("againBtn").addEventListener("click",()=>show("home"));
 
-  window.__startTreino = function(bank){ BANCO = bank.slice(); renderHome(); };
+  window.__startTreino = function(bank){
+    BANCO = bank.slice();
+    try{
+      const qp = new URLSearchParams(location.search);
+      if(qp.get("modo") === "simulado"){ SETUP.mode = "simulado"; }
+    }catch(e){}
+    renderHome();
+    document.querySelectorAll("#modeChips .chip").forEach(c => c.classList.toggle("sel", c.dataset.mode === SETUP.mode));
+  };
 })();
 </script>
 </body>
