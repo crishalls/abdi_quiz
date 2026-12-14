@@ -1,5 +1,5 @@
 /* Service worker — ABDI Quiz */
-const CACHE = "abdiq-v14";
+const CACHE = "abdiq-v15";
 const ASSETS = [
   "./",
   "./index.html",

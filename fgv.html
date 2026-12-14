@@ -64,6 +64,12 @@ h1{font-size:18px;font-weight:800}.sub{font-size:11px;color:var(--muted);margin-
 .badge{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
 .badge.ok{background:rgba(16,185,129,.15);color:var(--ok)}.badge.no{background:rgba(239,68,68,.15);color:var(--no)}
 .rev p{font-size:12px;line-height:1.5;color:var(--muted);margin-top:4px}.rev p b{color:var(--txt)}
+.revd{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.revd>summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--blue);list-style:none}
+.revd>summary::-webkit-details-marker{display:none}
+.revd>summary:before{content:"▸ "}
+.revd[open]>summary:before{content:"▾ "}
+.revd p{font-size:12px;line-height:1.45;color:var(--muted);margin-top:5px}
 .note{font-size:11px;color:var(--dim);line-height:1.5;margin-top:10px}
 footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;line-height:1.6}
 /* abas */
@@ -372,9 +378,14 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     $("resMsg").textContent=acertos+" de "+total+" acertos · "+pontos.toFixed(2).replace(".",",")+" / "+max.toFixed(2).replace(".",",")+" pontos";
     $("revList").innerHTML=SESS.answers.map((a,i)=>{
       const q=SESS.qs[i];
+      let exp="";
+      if(q.comentarios){
+        const itens=["A","B","C","D","E"].map(l=>'<p><b>'+l+')</b> '+esc(q.comentarios[l]||"")+'</p>').join("");
+        exp='<details class="revd"><summary>Ver explicação</summary>'+itens+(q.pegadinha?'<div class="pegadinha"><b>Pegadinha:</b> '+esc(q.pegadinha)+'</div>':"")+'</details>';
+      }
       return '<div class="rev"><div class="h"><span class="badge '+(a.correct?"ok":"no")+'">'+(a.correct?"✓":"✗")+'</span>Q'+(i+1)+' · '+esc(q.materia)+'</div>'+
         '<p><b>'+esc(q.enunciado.length>160?q.enunciado.slice(0,160)+"...":q.enunciado)+'</b></p>'+
-        '<p>Sua resposta: <b>'+(a.chosen||"—")+'</b> · Correta: <b>'+q.correta+'</b></p>'+
+        '<p>Sua resposta: <b>'+(a.chosen||"—")+'</b> · Correta: <b>'+q.correta+'</b></p>'+exp+
         '<p>Fonte: '+esc(q.fonte)+'</p></div>';
     }).join("");
     show("result");
