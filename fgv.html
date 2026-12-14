@@ -66,6 +66,34 @@ h1{font-size:18px;font-weight:800}.sub{font-size:11px;color:var(--muted);margin-
 .rev p{font-size:12px;line-height:1.5;color:var(--muted);margin-top:4px}.rev p b{color:var(--txt)}
 .note{font-size:11px;color:var(--dim);line-height:1.5;margin-top:10px}
 footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;line-height:1.6}
+/* abas */
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:11px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}
+.tab.sel{background:rgba(16,185,129,.14);border-color:var(--ok);color:var(--ok)}
+/* plano do dia */
+.plan-day{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.plan-day .n{width:40px;height:40px;border-radius:12px;background:rgba(59,130,246,.15);color:#93c5fd;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;flex:0 0 auto}
+.plan-day .t{font-size:12px;color:var(--muted)}
+.plan-foco{font-size:14px;font-weight:800;line-height:1.35}
+.plan-extra{font-size:12px;color:var(--muted);margin-top:5px}
+.plan-extra b{color:var(--txt)}
+.cycle{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.cycle span{font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.chk{display:flex;gap:9px;align-items:flex-start;margin-top:9px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.chk i{flex:0 0 16px;height:16px;border-radius:5px;border:1.5px solid var(--line);margin-top:2px;display:inline-block}
+/* acordeões de resumo */
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.acc>summary{list-style:none;cursor:pointer;padding:14px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary .cnt{font-size:10.5px;font-weight:700;color:var(--dim);flex:0 0 auto}
+.acc[open]>summary{border-bottom:1px solid var(--line)}
+.acc .body{padding:12px 15px 15px}
+.acc .body ul{margin:0 0 0 2px;padding:0;list-style:none}
+.acc .body li{font-size:12.5px;line-height:1.5;color:var(--muted);margin:7px 0;padding-left:15px;position:relative}
+.acc .body li:before{content:"•";position:absolute;left:2px;color:var(--ok);font-weight:900}
+.acc .body li b{color:var(--txt)}
+.acc .peg{margin-top:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:11px;padding:10px 11px;font-size:11.5px;line-height:1.45;color:#fcd34d}
+.acc .peg b{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -86,7 +114,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     </div>
     <div class="card" id="importCard" style="display:none">
       <div class="card-title">Importar banco (uma vez)</div>
-      <p class="note">Selecione o arquivo <b>banco_fgv.json</b> (352 questões). Ele será gravado na sua conta do Firebase.</p>
+      <p class="note">Selecione o arquivo <b>banco_fgv.json</b>. Ele será gravado na sua conta do Firebase.</p>
       <input type="file" id="fileInput" accept=".json" style="margin-top:10px;color:var(--muted);font-size:12px">
       <button class="btn primary" id="importBtn">Importar</button>
       <p class="note" id="importMsg"></p>
@@ -94,6 +122,11 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   </div>
 
   <main id="app" style="display:none">
+    <div class="tabs" id="tabsBar">
+      <button class="tab sel" data-screen="home">Treinar</button>
+      <button class="tab" data-screen="study">Resumo &amp; plano</button>
+    </div>
+
     <section id="home" class="screen active">
       <div class="grid2">
         <div class="stat blue"><div class="v" id="stTotal">0</div><div class="l">Respondidas</div></div>
@@ -141,9 +174,19 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       <div class="card"><div class="card-title">Revisão</div><div id="revList"></div></div>
       <button class="btn primary" id="againBtn">Novo treino</button>
     </section>
+
+    <section id="study" class="screen">
+      <div class="card" id="planBox"></div>
+      <div class="card">
+        <div class="card-title">Resumo &amp; dicas por bloco</div>
+        <p class="note" style="margin:0 0 4px">Leia o resumo do dia antes das questões. Toque no bloco para abrir.</p>
+        <div id="resumosBox"></div>
+      </div>
+      <p class="note">Conteúdo baseado no Anexo II do edital (perfil Desenvolvimento de TI). Uso pessoal.</p>
+    </section>
   </main>
 
-  <footer>Questões FGV (uso pessoal) + autorais · banco e histórico privados no Firestore · v12<br>Acesso somente com login</footer>
+  <footer>Questões FGV (uso pessoal) · banco e histórico privados no Firestore · v13<br>Acesso somente com login</footer>
 </div>
 
 
@@ -253,7 +296,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; }
   function materias(){ const m={}; BANCO.forEach(q=>{ m[q.materia]=(m[q.materia]||0)+1; }); return Object.keys(m).sort((a,b)=>m[b]-m[a]); }
-  function show(name){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(name).classList.add("active"); window.scrollTo({top:0,behavior:"instant"}); if(name!=="quiz") stopTimer(); }
+  function show(name){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(name).classList.add("active"); window.scrollTo({top:0,behavior:"instant"}); if(name!=="quiz") stopTimer(); const tb=document.getElementById("tabsBar"); if(tb){ tb.style.display=(name==="quiz"||name==="result")?"none":"flex"; tb.querySelectorAll(".tab").forEach(t=>t.classList.toggle("sel",t.dataset.screen===name)); } }
 
   function renderHome(){
     const h = DATA.history;
@@ -373,6 +416,182 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     renderHome();
     document.querySelectorAll("#modeChips .chip").forEach(c => c.classList.toggle("sel", c.dataset.mode === SETUP.mode));
   };
+})();
+</script>
+<script>
+/* Plano do dia + resumos de estudo (Anexo II) */
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  const PLANO = {
+    "12-13": { foco:"Ágil: Scrum, Kanban, histórias, backlog e critérios de aceite",
+               extra:"<b>Simulado 1</b> — 60 questões em 3h30",
+               chk:["Diferenciar sprint review de retrospectiva","Escrever uma história com critérios de aceite","Fazer o simulado cronometrado, sem consultar"] },
+    "12-14": { foco:"DevOps: Git/GitHub/GitLab, CI/CD, automação e deploy",
+               extra:"15 questões + revisão dos erros do simulado",
+               chk:["Explicar CI x CD","Saber merge x rebase","Revisar os 5 erros mais repetidos"] },
+    "12-15": { foco:"Qualidade e segurança: testes, OWASP Top 10, autenticação/autorização e LGPD",
+               extra:"15 questões + Ética e Conduta (Resolução 004/2022)",
+               chk:["Autenticação x autorização","Diferenciar XSS, CSRF e injeção SQL","Bases legais da LGPD"] },
+    "12-16": { foco:"Sustentação: monitoramento, incidente/problema/mudança, SLA e contratos de TI",
+               extra:"15 questões + Lógica (proposições e tabela-verdade)",
+               chk:["Incidente x problema x mudança","SLA x OLA x contrato","Itens de fiscalização de contrato"] },
+    "12-17": { foco:"Revisão dos 7 blocos específicos pelo caderno de erros",
+               extra:"30 questões dos pontos mais fracos",
+               chk:["Reler o caderno de erros inteiro","Refazer as questões erradas","Anotar as 3 regras que mais esquece"] },
+    "12-18": { foco:"<b>Simulado 2</b> — 60 questões em 3h30",
+               extra:"Correção detalhada + caderno de erros",
+               chk:["Simular o horário real (13h30–17h)","Corrigir por área","Listar os erros por bloco"] },
+    "12-19": { foco:"Revisão final: institucional, Informática (LAI, Marco Civil, LGPD) e lógica",
+               extra:"Só caderno de erros — nada novo",
+               chk:["Revisar leis e regulamentos","Conferir equipamento e webcam","Dormir cedo"] },
+    "12-20": { foco:"<b>PROVA</b> — 13h30 às 17h, on-line com webcam",
+               extra:"Responder todas as 60 (não há desconto por erro)",
+               chk:["Check-in e equipamento testados","Documento em mãos","Começar pelas específicas"] }
+  };
+
+  const RESUMOS = [
+    { t:"1. Engenharia de Software", d:[
+      "<b>Modelos:</b> cascata (sequencial, requisitos fechados), incremental (entregas parciais), espiral (análise de riscos), prototipação (feedback), modelo V (verificação e validação).",
+      "<b>Requisito funcional</b> = o que o sistema faz. <b>Não funcional</b> = como faz (desempenho, segurança, usabilidade, disponibilidade).",
+      "<b>UML:</b> caso de uso (atores e objetivos), classe (estrutura), sequência (mensagens no tempo), atividade (fluxo), estados (transições).",
+      "<b>Arquitetura:</b> camadas, MVC, microsserviços (deploy independente e falha isolada, mas mais complexidade operacional) x monolito modular.",
+      "<b>Padrões:</b> Singleton (instância única), Factory (criação), Observer (notificação), Strategy (algoritmos intercambiáveis), Adapter (compatibilidade), Facade (simplifica).",
+      "<b>Qualidade:</b> coesão alta e acoplamento baixo; SOLID (SRP, OCP, LSP, ISP, DIP)."
+    ], peg:"A banca troca 'espiral' por 'incremental': o diferencial do espiral é a análise de riscos a cada ciclo. UML é notação, não metodologia." },
+
+    { t:"2. Linguagens e Web", d:[
+      "<b>Java:</b> tipagem estática, compila para bytecode e roda na JVM; Spring Boot para APIs, JPA/Hibernate para persistência.",
+      "<b>JavaScript:</b> tipagem dinâmica e assíncrono (event loop). <b>var</b> tem escopo de função e hoisting; <b>let/const</b>, escopo de bloco. <b>==</b> converte tipos; <b>===</b> não.",
+      "<b>Node.js:</b> ambiente de execução (runtime), não é linguagem nem framework; I/O assíncrono não bloqueante e npm. Express é o framework.",
+      "<b>PHP:</b> executado no servidor, interpretado, muito usado com MySQL; dependências via Composer.",
+      "<b>HTML5:</b> tags semânticas (header, nav, main, article), canvas, vídeo e armazenamento local.",
+      "<b>CSS3:</b> box model (conteúdo + padding + borda + margem), flexbox (1 dimensão), grid (2 dimensões), media queries e especificidade (id > classe > tag)."
+    ], peg:"Node.js não é linguagem nem framework. React é biblioteca JavaScript com virtual DOM — não é linguagem." },
+
+    { t:"3. Banco de Dados", d:[
+      "<b>Relacional:</b> PK (única e não nula), FK (integridade referencial), relações 1:1, 1:N e N:N (com tabela associativa).",
+      "<b>Normalização:</b> 1FN (valores atômicos), 2FN (dependência total da PK), 3FN (sem dependência transitiva). Desnormalizar só por desempenho.",
+      "<b>SQL:</b> INNER (interseção), LEFT (todos da esquerda), GROUP BY com HAVING (filtra grupos) e WHERE (filtra linhas antes do agrupamento).",
+      "<b>Índices</b> aceleram leitura e custam escrita/espaço; não garantem unicidade — só PRIMARY KEY e UNIQUE.",
+      "<b>ACID:</b> atomicidade, consistência, isolamento e durabilidade; níveis de isolamento e deadlock.",
+      "<b>NoSQL:</b> documento, chave-valor, coluna e grafo; teorema CAP (consistência, disponibilidade e partição — escolha 2)."
+    ], peg:"DELETE (DML, aceita WHERE, desfaz) x TRUNCATE (DDL, rápido, sem WHERE) x DROP (remove a estrutura)." },
+
+    { t:"4. APIs e Integração", d:[
+      "<b>REST:</b> recursos, stateless; GET (ler), POST (criar), PUT (substituir), PATCH (parcial), DELETE (remover). GET, PUT e DELETE são idempotentes.",
+      "<b>Status:</b> 200 ok, 201 criado, 204 sem conteúdo, 400 inválido, 401 não autenticado, 403 sem permissão, 404 não encontrado, 409 conflito, 429 excesso, 500 erro do servidor.",
+      "<b>SOAP</b> (XML + WSDL, rígido) x <b>REST</b> (leve, JSON); GraphQL permite consulta flexível; OpenAPI/Swagger documenta.",
+      "<b>OAuth2:</b> authorization code (usuário) e client credentials (máquina). JWT = header.payload.signature em Base64 — legível, apenas assinado.",
+      "<b>Integração:</b> webhook (notificação), fila/mensageria (assíncrono), ESB.",
+      "<b>Boas práticas:</b> versionamento, paginação, cache, rate limit e HTTPS."
+    ], peg:"PUT substitui e é idempotente; PATCH altera parte. JWT não é criptografado. 401 = quem é você; 403 = você não pode." },
+
+    { t:"5. Ágil e DevOps", d:[
+      "<b>Manifesto ágil:</b> indivíduos e interação, software funcionando, colaboração com o cliente e resposta a mudanças (mais que processos, documentação, contrato e plano).",
+      "<b>Scrum:</b> papéis PO (valor e backlog), Scrum Master (facilita) e Developers; artefatos product backlog, sprint backlog e incremento; eventos planning, daily (15 min), review e retrospectiva.",
+      "<b>Kanban:</b> fluxo contínuo com limite de WIP; lead time (pedido até entrega) x cycle time (início até entrega).",
+      "<b>Histórias:</b> 'Como papel, quero ação, para benefício'; INVEST; critérios de aceite (dado/quando/então); Definition of Done.",
+      "<b>DevOps:</b> cultura + automação. CI integra e testa a cada commit; CD automatiza entrega/deploy; pipeline, trunk-based e feature flag.",
+      "<b>Git:</b> commit, branch, merge (preserva histórico), rebase (reescreve), pull request com revisão, resolução de conflito."
+    ], peg:"Scrum não tem gerente de projeto. Sprint review (produto) ≠ retrospectiva (processo). CI não é CD." },
+
+    { t:"6. Qualidade e Segurança", d:[
+      "<b>Testes:</b> unitário, integração, sistema e aceitação; caixa-branca (código) x caixa-preta (comportamento); regressão evita quebrar o que já funcionava.",
+      "<b>TDD:</b> red-green-refactor; pirâmide (muitos unitários, poucos de interface); cobertura alta não garante qualidade.",
+      "<b>Qualidade de código:</b> revisão por pares, refatoração (sem mudar comportamento) e análise estática.",
+      "<b>OWASP Top 10 (2021):</b> A01 controle de acesso quebrado, A02 falhas criptográficas, A03 injeção, A04 design inseguro, A05 má configuração, A06 componentes vulneráveis, A07 falhas de autenticação, A08 integridade/desserialização, A09 logging e monitoramento, A10 SSRF.",
+      "<b>Criptografia:</b> simétrica (AES, mesma chave) x assimétrica (RSA, par de chaves); hash (SHA-256) é irreversível e usa sal para senhas; TLS/HTTPS protege o tráfego.",
+      "<b>Acesso:</b> autenticação (quem é) x autorização (o que pode); MFA, RBAC/ABAC, SSO, menor privilégio e token CSRF.",
+      "<b>LGPD:</b> dado pessoal e sensível, bases legais (consentimento, legítimo interesse, obrigação legal), direitos do titular, ANPD, encarregado (DPO) e notificação de incidente."
+    ], peg:"Hash não é criptografia. Autenticar não é autorizar. XSS roda script no cliente; CSRF força ação; SQLi injeta no banco." },
+
+    { t:"7. Sustentação e Gestão de TI", d:[
+      "<b>ITIL:</b> incidente (interrupção — restaurar rápido), problema (causa raiz), mudança (alteração controlada) e solicitação (pedido padrão).",
+      "<b>Acordos:</b> SLA (com o cliente), OLA (interno) e UC (contrato com terceiros). Janela de manutenção é a indisponibilidade programada e acordada.",
+      "<b>Métricas:</b> disponibilidade, MTTR (tempo de reparo), MTBF (tempo entre falhas), tempo de resposta e capacidade.",
+      "<b>Monitoramento:</b> métricas, logs e traces (observabilidade), alertas e APM. Manutenção corretiva, preventiva, adaptativa e perfectiva.",
+      "<b>Contratos de TI:</b> escopo e entregáveis, SLA e penalidades, reajuste, fiscalização, aceite/homologação, garantia, aditivos e gestão de fornecedores.",
+      "<b>Governança:</b> COBIT, alinhamento estratégico e gestão de riscos."
+    ], peg:"Incidente não investiga causa raiz — isso é problema. SLA é externo; OLA é interno. Mudança emergencial também passa por controle." },
+
+    { t:"8. Institucional (ABDI)", d:[
+      "<b>Lei 11.080/2004</b> autoriza a criação do Serviço Social Autônomo ABDI; o <b>Decreto 5.352/2005</b> aprova o Estatuto.",
+      "<b>Natureza:</b> pessoa jurídica de direito privado, sem fins lucrativos; promove desenvolvimento industrial, inovação e competitividade. Não é autarquia nem empresa pública.",
+      "<b>Estatuto (2024):</b> Assembleia Geral, Conselho Deliberativo, Diretoria e Conselho Fiscal.",
+      "<b>Regulamento de Licitações e Contratos:</b> princípios, modalidades, dispensa, inexigibilidade, fiscalização e sanções.",
+      "<b>Regulamento de Convênios (2026):</b> plano de trabalho, parcerias e prestação de contas.",
+      "<b>Ética (Resolução 004/2022):</b> conflito de interesses, vedações, presentes, sigilo e canal de denúncia.",
+      "<b>Missão, visão e valores</b> + Planejamento Estratégico 2024–2029."
+    ], peg:"ABDI é de direito privado — não é órgão público. Mas segue regulamentos próprios de compras e convênios." },
+
+    { t:"9. Língua Portuguesa", d:[
+      "<b>Interpretação:</b> ideia central, inferência e propósito; separe o que o texto afirma do que o autor sugere.",
+      "<b>Coesão:</b> conectores (porém, portanto, conquanto, à medida que), referência por pronomes e elipse.",
+      "<b>Concordância</b> verbal e nominal; <b>regência</b> (assistir a, visar a); <b>crase</b> (a + a).",
+      "<b>Pontuação:</b> vírgula não separa sujeito de verbo; aposto e vocativo entre vírgulas."
+    ], peg:"'Onde' só para lugar. 'Há' = tempo passado; 'a' = tempo futuro. 'A fim de' = finalidade; 'afim' = semelhante." },
+
+    { t:"10. Raciocínio Lógico", d:[
+      "<b>Conectivos:</b> ¬ (não), ∧ (e), ∨ (ou), → (se...então), ↔ (se e somente se).",
+      "<b>Condicional:</b> só é falsa quando V → F. Equivalências: p→q ≡ ¬q→¬p (contrapositiva) ≡ ¬p∨q.",
+      "<b>Negações:</b> ¬(p∧q) = ¬p∨¬q; ¬(p∨q) = ¬p∧¬q; negar 'todo A é B' = 'existe A que não é B'.",
+      "<b>Tabela-verdade:</b> 2ⁿ linhas; tautologia (sempre V), contradição (sempre F) e contingência.",
+      "<b>Sequências e silogismos;</b> use diagramas de Venn para conjuntos."
+    ], peg:"'Se...então' não afirma a causa. Negar 'todos' não é 'nenhum' — é 'algum não'." },
+
+    { t:"11. Noções de Informática", d:[
+      "<b>Windows:</b> Win+E abre o Explorador, Win+L bloqueia a sessão, Ctrl+Shift+Esc abre o Gerenciador de Tarefas.",
+      "<b>Excel:</b> referência absoluta $A$1; PROCV/XLOOKUP, SE e SOMA. <b>Word:</b> estilos, mala direta e referências.",
+      "<b>Outlook:</b> Cco oculta os destinatários entre si.",
+      "<b>Nuvem e backup:</b> regra 3-2-1; backup não é sincronização. Phishing (link falso) e ransomware (sequestra dados).",
+      "<b>Leis:</b> LAI 12.527/2011 (acesso é regra, sigilo é exceção), Marco Civil 12.965/2014 (neutralidade e privacidade), LGPD 13.709/2018 e delitos informáticos."
+    ], peg:"Cco não envia cópia para você mesmo. Backup guarda versão anterior; sincronização replica o arquivo atual (inclusive corrompido)." }
+  ];
+
+  function renderPlan(){
+    const hoje = new Date();
+    const key = String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
+    const p = PLANO[key];
+    const prova = new Date(2026,11,20);
+    const dias = Math.max(0, Math.round((prova - new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()))/86400000));
+    const diasTxt = dias === 0 ? "É hoje!" : (dias === 1 ? "Falta 1 dia" : "Faltam " + dias + " dias");
+    const nomeDia = ["dom","seg","ter","qua","qui","sex","sáb"][hoje.getDay()];
+    const box = $("planBox");
+    if(!p){
+      box.innerHTML = '<div class="card-title">Plano do dia</div><p class="note">Fora do período do plano (13–20/12). Revise o caderno de erros e faça um simulado.</p>';
+      return;
+    }
+    box.innerHTML =
+      '<div class="card-title">Plano do dia · ' + esc(nomeDia + " " + hoje.getDate() + "/" + (hoje.getMonth()+1)) + ' · ' + esc(diasTxt) + '</div>' +
+      '<div class="plan-foco">' + p.foco + '</div>' +
+      '<div class="plan-extra">' + p.extra + '</div>' +
+      '<div class="cycle"><span>25 min teoria</span><span>55 min questões</span><span>25 min caderno de erros</span><span>15 min revisão</span></div>' +
+      p.chk.map(c => '<div class="chk"><i></i><span>' + esc(c) + '</span></div>').join("");
+  }
+
+  function renderResumos(){
+    $("resumosBox").innerHTML = RESUMOS.map((r,i) =>
+      '<details class="acc"' + (i===0 ? " open" : "") + '>' +
+        '<summary><span>' + esc(r.t) + '</span><span class="cnt">' + r.d.length + ' dicas</span></summary>' +
+        '<div class="body"><ul>' + r.d.map(x => '<li>' + x + '</li>').join("") + '</ul>' +
+        '<div class="peg"><b>Pegadinha:</b> ' + esc(r.peg) + '</div></div>' +
+      '</details>').join("");
+  }
+
+  document.addEventListener("click", function(e){
+    const t = e.target.closest("#tabsBar .tab");
+    if(!t) return;
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    $(t.dataset.screen).classList.add("active");
+    document.querySelectorAll("#tabsBar .tab").forEach(x => x.classList.toggle("sel", x === t));
+    window.scrollTo({top:0, behavior:"instant"});
+  });
+
+  renderPlan();
+  renderResumos();
 })();
 </script>
 </body>
