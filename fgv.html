@@ -345,6 +345,8 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     const fb=$("feedback"); let html='<div class="fb-head '+(ok?"ok":"no")+'">'+(ok?"✓ Correta":"✗ Incorreta — gabarito: "+q.correta)+'</div>';
     if(q.comentarios){
       ["A","B","C","D","E"].forEach(l=>{ const c=q.comentarios[l]||""; const cls=l===q.correta?"c":(l===SEL?"w":""); const mk=l===q.correta?"✓":(l===SEL?"✗":"·"); html+='<div class="fb-item '+cls+'"><span class="mk">'+mk+'</span><b>'+l+')</b> '+esc(c)+'</div>'; });
+    } else {
+      html+='<div class="fb-item"><span class="mk">·</span><b>Explicação detalhada:</b> ainda não disponível para esta questão. O resumo de <b>'+esc(q.materia)+'</b> fica na aba "Resumo &amp; plano".</div>';
     }
     if(q.pegadinha) html+='<div class="pegadinha"><b>Pegadinha:</b> '+esc(q.pegadinha)+'</div>';
     html+='<div class="src">Fonte: '+esc(q.fonte)+'</div>';
