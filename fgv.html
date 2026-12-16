@@ -115,6 +115,11 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
 .resume .ra{display:flex;gap:8px;margin-top:10px}
 .resume .ra .btn{margin-top:0;padding:11px 12px;font-size:13px}
 .resume .ra .btn.ghost{flex:0 0 auto;width:auto;padding:11px 14px}
+/* imagens da questao */
+.qimgs{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.qimgs a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;text-decoration:none}
+.qimgs img{max-width:100%;height:auto;max-height:420px;object-fit:contain;display:block;margin:0 auto;border-radius:6px}
+.qimgs .cap{display:block;font-size:10.5px;color:#475569;margin-top:6px;font-weight:600}
 </style>
 </head>
 <body>
@@ -192,6 +197,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       <div class="progress"><i id="qprog"></i></div>
       <span class="tag" id="qtag">Matéria</span>
       <div class="qtext" id="qtext"></div>
+      <div class="qimgs" id="qimgs" style="display:none"></div>
       <div class="alts" id="alts"></div>
       <div class="feedback" id="feedback"></div>
       <button class="btn primary" id="actionBtn" disabled>Confirmar</button>
@@ -226,7 +232,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     </section>
   </main>
 
-  <footer>Questões FGV (uso pessoal) · banco e histórico privados no Firestore · v18<br>Acesso somente com login</footer>
+  <footer>Questões FGV (uso pessoal) · banco e histórico privados no Firestore · v19<br>Acesso somente com login</footer>
 </div>
 
 
@@ -514,6 +520,16 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     $("qprog").style.width = (SESS.i/SESS.qs.length*100)+"%";
     $("qtag").textContent = q.materia + (q.prova ? " · " + q.prova : "");
     $("qtext").textContent = q.enunciado;
+    const qi = $("qimgs");
+    if(qi){
+      if(Array.isArray(q.imagens) && q.imagens.length){
+        qi.innerHTML = q.imagens.map((u, idx) => '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="Imagem '+(idx+1)+' da questão" loading="eager" referrerpolicy="no-referrer"><span class="cap">Toque na imagem para ampliar</span></a>').join("");
+        qi.style.display = "flex";
+      } else {
+        qi.innerHTML = "";
+        qi.style.display = "none";
+      }
+    }
     $("alts").innerHTML = ["A","B","C","D","E"].map(l=>'<button class="alt" data-alt="'+l+'"><span class="let">'+l+'</span><span>'+esc(q.alternativas[l]||"")+'</span></button>').join("");
     $("alts").querySelectorAll(".alt").forEach(b=>b.addEventListener("click",()=>select(b.dataset.alt)));
     $("feedback").className="feedback"; $("feedback").innerHTML="";
@@ -573,6 +589,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       }
       return '<div class="rev"><div class="h"><span class="badge '+(a.correct?"ok":"no")+'">'+(a.correct?"✓":"✗")+'</span>Q'+(a.idx+1)+' · '+esc(q.materia)+'</div>'+
         '<p><b>'+esc(q.enunciado.length>160?q.enunciado.slice(0,160)+"...":q.enunciado)+'</b></p>'+
+        (Array.isArray(q.imagens) && q.imagens.length ? '<div class="qimgs" style="margin:8px 0">'+q.imagens.map((u,idx)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="Imagem '+(idx+1)+'" loading="lazy" referrerpolicy="no-referrer" style="max-height:220px"></a>').join("")+'</div>' : "")+
         '<p>Sua resposta: <b>'+(a.chosen||"—")+'</b> · Correta: <b>'+q.correta+'</b></p>'+exp+
         '<p>Fonte: '+esc(q.fonte)+'</p></div>';
     }).join("");
