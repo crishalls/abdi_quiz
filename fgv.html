@@ -100,6 +100,13 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
 .acc .body li b{color:var(--txt)}
 .acc .peg{margin-top:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:11px;padding:10px 11px;font-size:11.5px;line-height:1.45;color:#fcd34d}
 .acc .peg b{color:var(--warn)}
+/* cards de simulado */
+.sim{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--card2);margin-top:9px}
+.sim .n{width:44px;height:44px;border-radius:12px;background:rgba(59,130,246,.15);color:#93c5fd;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:0 0 auto;text-align:center;line-height:1.1}
+.sim .info{flex:1;min-width:0}
+.sim .t{font-size:13px;font-weight:800;line-height:1.3}
+.sim .m{font-size:11px;color:var(--muted);margin-top:3px}
+.sim .go{padding:9px 14px;border-radius:11px;border:1px solid var(--ok);background:rgba(16,185,129,.12);color:var(--ok);font-weight:800;font-size:12px;cursor:pointer;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -130,7 +137,8 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   <main id="app" style="display:none">
     <div class="tabs" id="tabsBar">
       <button class="tab sel" data-screen="home">Treinar</button>
-      <button class="tab" data-screen="study">Resumo &amp; plano</button>
+      <button class="tab" data-screen="sims">Simulados</button>
+      <button class="tab" data-screen="study">Resumo</button>
     </div>
 
     <section id="home" class="screen active">
@@ -181,8 +189,16 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       <button class="btn primary" id="againBtn">Novo treino</button>
     </section>
 
-    <section id="study" class="screen">
-      <div class="card" id="planBox"></div>
+    <section id="sims" class="screen">
+      <div class="card">
+        <div class="card-title">Simulados prontos</div>
+        <p class="note" style="margin:0 0 10px">Questões reais da FGV, cronometradas, com o gabarito e a explicação no fim.</p>
+        <div id="simList"></div>
+      </div>
+      <p class="note">A ordem segue a estimativa do edital: Banco de Dados, Qualidade, Sustentação, APIs, Engenharia de Software e Ágil.</p>
+    </section>
+
+    <section id="study" class="screen">      <div class="card" id="planBox"></div>
       <div class="card">
         <div class="card-title">Resumo &amp; dicas por bloco</div>
         <p class="note" style="margin:0 0 4px">Leia o resumo do dia antes das questões. Toque no bloco para abrir.</p>
@@ -420,6 +436,15 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   $("quitBtn").addEventListener("click",()=>{ if(confirm("Sair do treino?")){ SESS=null; show("home"); } });
   $("againBtn").addEventListener("click",()=>show("home"));
 
+  window.__startSimulado = function(ids, min){
+    const alvo = Array.isArray(ids) ? ids : [];
+    const pool = alvo.map(id => BANCO.find(q => q.id === id)).filter(Boolean);
+    if(!pool.length){ alert("Simulado sem questões disponíveis."); return; }
+    SESS = { mode: "simulado", qs: pool, i: 0, answers: [], start: Date.now() };
+    SEL = null; EVAL = false; countdown = true; remaining = Math.round((min || 70) * 60);
+    show("quiz"); startTimer(); renderQ();
+  };
+
   window.__startTreino = function(bank){
     BANCO = bank.slice();
     try{
@@ -437,6 +462,8 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   "use strict";
   const $ = id => document.getElementById(id);
   const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  const SIMULADOS = {"S1":{"titulo":"Específicas 20 — perfil do edital","min":70,"ids":["2683013","4009800","5313813","4016914","4018008","4023738","4009794","2687848","4016896","4029968","2682996","2683027","4009814","2687790","2683033","4009795","4009971","4016895","4030063","4016978"]},"S2":{"titulo":"Completo 60 — igual à prova","min":210,"ids":["2683013","4009800","5313813","4016914","4018008","4023738","4009794","2687848","4016896","4029968","2682996","2683027","4009814","2687790","2683033","4009795","4009971","4016895","4030063","4016978","TI-INST-001","TI-INST-002","TI-INST-003","TI-INST-004","TI-INST-005","TI-INST-006","TI-INST-007","TI-INST-008","TI-INST-009","TI-INST-010","TI-INST-011","TI-INST-012","TI-INST-013","TI-INST-014","TI-INST-015","TI-INST-016","TI-INST-017","TI-INST-018","TI-INST-019","TI-INST-020","2682980","2683022","4029756","4032327","4048177","2267495","2320471","2711303","4009834","2227541","4032316","2320465","2255808","2713485","SIM-INFO-01","SIM-INFO-02","SIM-INFO-03","SIM-INFO-04","SIM-INFO-05","SIM-INFO-06"]},"S3":{"titulo":"Específicas 20 — 2ª rodada","min":70,"ids":["2683013","4009800","5313813","4016914","4018008","4023738","4009794","2687848","4016896","4029968","2682996","2683027","4009814","2687790","2683033","4009795","4009971","4016895","4030063","4016978"]},"S4":{"titulo":"Reta final — 30 questões fracas","min":105,"ids":["4016978","4017998","2522528","2695759","2697028","2711009","2370906","TI-AG-001","4009794","2687848","4016896","4029968","2697017","2697027","2233902","4048116","2682996","2683027","4009814","2687790","4018002","2597535","2224351","2224833","2683033","4009795","4009971","4016903","2526764","2525135"]}};
 
   const PLANO = {
     "12-13": { foco:"Ágil: Scrum, Kanban, histórias, backlog e critérios de aceite",
@@ -594,6 +621,22 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       '</details>').join("");
   }
 
+  function renderSims(){
+    const box = $("simList"); if(!box) return;
+    box.innerHTML = Object.entries(SIMULADOS).map(([k,v]) =>
+      '<div class="sim"><div class="n">' + k + '</div>' +
+        '<div class="info"><div class="t">' + esc(v.titulo) + '</div>' +
+        '<div class="m">' + v.ids.length + ' questões · ' + v.min + ' min · gabarito no fim</div></div>' +
+        '<button class="go" data-sim="' + k + '">Iniciar</button></div>').join("");
+  }
+
+  document.addEventListener("click", function(e){
+    const b = e.target.closest("[data-sim]");
+    if(!b) return;
+    const s = SIMULADOS[b.dataset.sim];
+    if(s && window.__startSimulado) window.__startSimulado(s.ids, s.min);
+  });
+
   document.addEventListener("click", function(e){
     const t = e.target.closest("#tabsBar .tab");
     if(!t) return;
@@ -605,6 +648,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
 
   renderPlan();
   renderResumos();
+  renderSims();
 })();
 </script>
 </body>
