@@ -107,6 +107,14 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
 .sim .t{font-size:13px;font-weight:800;line-height:1.3}
 .sim .m{font-size:11px;color:var(--muted);margin-top:3px}
 .sim .go{padding:9px 14px;border-radius:11px;border:1px solid var(--ok);background:rgba(16,185,129,.12);color:var(--ok);font-weight:800;font-size:12px;cursor:pointer;flex:0 0 auto}
+/* banner continuar sessao */
+.resume{background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(59,130,246,.1));border:1px solid rgba(16,185,129,.45);border-radius:14px;padding:13px 14px;margin-bottom:12px}
+.resume .rt{font-size:10.5px;font-weight:800;color:var(--ok);text-transform:uppercase;letter-spacing:.7px}
+.resume .rm{font-size:13.5px;font-weight:800;margin-top:4px;line-height:1.35}
+.resume .rs{font-size:11.5px;color:var(--muted);margin-top:3px}
+.resume .ra{display:flex;gap:8px;margin-top:10px}
+.resume .ra .btn{margin-top:0;padding:11px 12px;font-size:13px}
+.resume .ra .btn.ghost{flex:0 0 auto;width:auto;padding:11px 14px}
 </style>
 </head>
 <body>
@@ -139,6 +147,16 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       <button class="tab sel" data-screen="home">Treinar</button>
       <button class="tab" data-screen="sims">Simulados</button>
       <button class="tab" data-screen="study">Resumo</button>
+    </div>
+
+    <div class="resume" id="resumeCard" style="display:none">
+      <div class="rt">Continuar de onde parou</div>
+      <div class="rm" id="resumeTitle"></div>
+      <div class="rs" id="resumeMeta"></div>
+      <div class="ra">
+        <button class="btn primary" id="resumeBtn">Continuar</button>
+        <button class="btn ghost" id="discardBtn">Descartar</button>
+      </div>
     </div>
 
     <section id="home" class="screen active">
@@ -177,7 +195,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       <div class="alts" id="alts"></div>
       <div class="feedback" id="feedback"></div>
       <button class="btn primary" id="actionBtn" disabled>Confirmar</button>
-      <button class="btn ghost" id="quitBtn">Sair</button>
+      <button class="btn ghost" id="quitBtn">Pausar e sair</button>
     </section>
 
     <section id="result" class="screen">
@@ -208,7 +226,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     </section>
   </main>
 
-  <footer>Questões FGV (uso pessoal) · banco e histórico privados no Firestore · v16<br>Acesso somente com login</footer>
+  <footer>Questões FGV (uso pessoal) · banco e histórico privados no Firestore · v18<br>Acesso somente com login</footer>
 </div>
 
 
@@ -246,6 +264,9 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       if(JSON.stringify(merged) !== JSON.stringify(remote)){
         ref.set({fgvHistory: merged}, {merge: true}).catch(()=>{});
       }
+      if(d.fgvSession && window.__syncRemoteSession){
+        window.__syncRemoteSession(d.fgvSession);
+      }
     }, () => {});
     let timer = null;
     window.__treinoChanged = () => {
@@ -254,6 +275,12 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
         const hist = window.__treinoHistory ? window.__treinoHistory() : [];
         ref.set({fgvHistory: hist}, {merge: true}).catch(()=>{});
       }, 300);
+    };
+    let sessTimer = null;
+    window.__sessionChanged = (payload, immediate) => {
+      clearTimeout(sessTimer);
+      const push = () => { ref.set({fgvSession: payload}, {merge: true}).catch(()=>{}); };
+      if(immediate) push(); else sessTimer = setTimeout(push, 600);
     };
   }
   function init(){
@@ -304,8 +331,10 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   let BANCO = [];
   const $ = id => document.getElementById(id);
   const LS = "treino_abdi_v1";
+  const LS_SESS = "treino_abdi_sess_v1";
+  const LS_CLEARED = "treino_abdi_sess_cleared_v1";
   let DATA = load();
-  let SESS = null, SEL = null, EVAL = false, TIMER = null, remaining = 0, countdown = false;
+  let SESS = null, SEL = null, EVAL = false, TIMER = null, remaining = 0, elapsed = 0, countdown = false;
   let SETUP = { materia: "Todas", mode: "treino", n: 10 };
 
   function load(){
@@ -313,12 +342,117 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     return {history:[]};
   }
   function save(){ try{ localStorage.setItem(LS, JSON.stringify(DATA)); }catch(e){} }
+  function loadSavedSess(){
+    try{
+      const raw = localStorage.getItem(LS_SESS);
+      if(!raw) return null;
+      const s = JSON.parse(raw);
+      if(!s || s.cleared || !Array.isArray(s.qIds) || !s.qIds.length) return null;
+      return s;
+    }catch(e){ return null; }
+  }
+  function getClearedTs(){ try{ return Number(localStorage.getItem(LS_CLEARED)) || 0; }catch(e){ return 0; } }
+  function fmtSec(sec){
+    const v = Math.max(0, Math.floor(sec || 0));
+    return String(Math.floor(v/60)).padStart(2,"0") + ":" + String(v%60).padStart(2,"0");
+  }
+  function persistSess(active, syncRemote, immediate){
+    if(!SESS || !SESS.qs || !SESS.qs.length) return;
+    const snap = {
+      active: !!active,
+      mode: SESS.mode,
+      label: SESS.label || (SESS.mode === "simulado" ? "Simulado" : "Treino"),
+      simKey: SESS.simKey || null,
+      qIds: SESS.qs.map(q => String(q.id)),
+      i: SESS.i,
+      answers: SESS.answers.map(a => a ? {id:String(a.id), materia:a.materia, correct:!!a.correct, chosen:a.chosen||null} : null),
+      sel: SEL || null,
+      eval: !!EVAL,
+      countdown: !!countdown,
+      remaining: Math.max(0, Math.floor(remaining || 0)),
+      elapsed: Math.max(0, Math.floor(elapsed || 0)),
+      updatedAt: Date.now()
+    };
+    try{ localStorage.setItem(LS_SESS, JSON.stringify(snap)); }catch(e){}
+    if(syncRemote && window.__sessionChanged) window.__sessionChanged(snap, !!immediate);
+  }
+  function clearSavedSess(syncRemote){
+    const now = Date.now();
+    try{
+      localStorage.removeItem(LS_SESS);
+      localStorage.setItem(LS_CLEARED, String(now));
+    }catch(e){}
+    if(syncRemote && window.__sessionChanged) window.__sessionChanged({cleared: true, updatedAt: now}, true);
+    renderResumeCard();
+  }
+  function renderResumeCard(){
+    const card = $("resumeCard"); if(!card) return;
+    const onQuizOrRes = $("quiz").classList.contains("active") || $("result").classList.contains("active");
+    const saved = loadSavedSess();
+    if(!saved || onQuizOrRes){ card.style.display = "none"; return; }
+    const total = saved.qIds.length;
+    const pos = Math.min(total, (saved.i || 0) + 1);
+    const resp = Array.isArray(saved.answers) ? saved.answers.filter(Boolean).length : 0;
+    const timeTxt = saved.countdown ? (fmtSec(saved.remaining) + " restantes") : (fmtSec(saved.elapsed) + " decorridos");
+    $("resumeTitle").textContent = saved.label || (saved.mode === "simulado" ? "Simulado em andamento" : "Treino em andamento");
+    $("resumeMeta").textContent = "Questão " + pos + " de " + total + " · " + resp + " respondida" + (resp === 1 ? "" : "s") + " · " + timeTxt;
+    card.style.display = "";
+  }
+  function restoreSession(saved){
+    if(!saved || !Array.isArray(saved.qIds) || !saved.qIds.length || !BANCO.length) return false;
+    const byId = new Map(BANCO.map(q => [String(q.id), q]));
+    const pool = saved.qIds.map(id => byId.get(String(id))).filter(Boolean);
+    if(!pool.length){ clearSavedSess(false); return false; }
+    const idx = Math.max(0, Math.min(pool.length - 1, Number(saved.i) || 0));
+    SESS = {
+      mode: saved.mode === "simulado" ? "simulado" : "treino",
+      label: saved.label || (saved.mode === "simulado" ? "Simulado" : "Treino"),
+      simKey: saved.simKey || null,
+      qs: pool,
+      i: idx,
+      answers: Array.isArray(saved.answers) ? saved.answers.slice(0, pool.length) : [],
+      start: Date.now()
+    };
+    countdown = !!saved.countdown;
+    remaining = countdown ? Math.max(0, Number(saved.remaining) || 0) : 0;
+    elapsed = Math.max(0, Number(saved.elapsed) || 0);
+    SEL = saved.sel || null;
+    EVAL = !!saved.eval;
+    if(countdown && remaining <= 0){
+      if(SESS.answers.filter(Boolean).length){ finish(); return true; }
+      remaining = Math.round(pool.length * 3.5 * 60);
+    }
+    persistSess(true, false, false);
+    show("quiz");
+    startTimer();
+    renderQ(true);
+    return true;
+  }
+  window.__syncRemoteSession = function(remote){
+    if(!remote || !remote.updatedAt) return;
+    const local = loadSavedSess();
+    const localTs = Math.max(local ? (local.updatedAt || 0) : 0, getClearedTs());
+    if(remote.updatedAt <= localTs) return;
+    if(remote.cleared){
+      try{
+        localStorage.removeItem(LS_SESS);
+        localStorage.setItem(LS_CLEARED, String(remote.updatedAt));
+      }catch(e){}
+      if(!SESS) renderResumeCard();
+      return;
+    }
+    if(Array.isArray(remote.qIds) && remote.qIds.length){
+      const copy = {...remote, active: false};
+      try{ localStorage.setItem(LS_SESS, JSON.stringify(copy)); }catch(e){}
+      if(!SESS) renderResumeCard();
+    }
+  };
   window.__treinoHistory = () => DATA.history;
   window.__setTreinoHistory = (hist) => { DATA.history = hist; save(); renderHome(); };
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; }
   function materias(){ const m={}; BANCO.forEach(q=>{ m[q.materia]=(m[q.materia]||0)+1; }); return Object.keys(m).sort((a,b)=>m[b]-m[a]); }
-  function show(name){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(name).classList.add("active"); window.scrollTo({top:0,behavior:"instant"}); if(name!=="quiz") stopTimer(); const tb=document.getElementById("tabsBar"); if(tb){ tb.style.display=(name==="quiz"||name==="result")?"none":"flex"; tb.querySelectorAll(".tab").forEach(t=>t.classList.toggle("sel",t.dataset.screen===name)); } }
+  function show(name){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(name).classList.add("active"); window.scrollTo({top:0,behavior:"instant"}); if(name!=="quiz") stopTimer(); const tb=document.getElementById("tabsBar"); if(tb){ tb.style.display=(name==="quiz"||name==="result")?"none":"flex"; tb.querySelectorAll(".tab").forEach(t=>t.classList.toggle("sel",t.dataset.screen===name)); } renderResumeCard(); }
 
   function renderHome(){
     const h = DATA.history;
@@ -335,21 +469,47 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     $("qtdChips").innerHTML = uniq.map(n=>'<div class="chip '+(SETUP.n===n?"sel":"")+'" data-n="'+n+'">'+n+'</div>').join("") +
       '<div class="chip" style="opacity:.65;pointer-events:none">'+total+' disponíveis</div>';
     $("startBtn").disabled = total===0;
-    $("noteHome").textContent = "Questões de TI e gerais: FGV (uso pessoal). Questões de blocos específicos e Informática básica: autorais.";
+    $("noteHome").textContent = "Questões de TI e gerais: FGV (uso pessoal). Progresso salvo automaticamente se recarregar ou sair.";
+    renderResumeCard();
+  }
+
+  function confirmReplaceIfSaved(){
+    const saved = loadSavedSess();
+    if(!saved) return true;
+    return confirm("Você tem um treino/simulado salvo em andamento (" + (saved.label || "sessão") + "). Deseja descartá-lo e começar outro?");
   }
 
   function start(){
     let pool = SETUP.materia==="Todas" ? BANCO.slice() : BANCO.filter(q=>q.materia===SETUP.materia);
     if(!pool.length) return;
-    SESS = { mode: SETUP.mode, qs: shuffle(pool).slice(0, Math.min(SETUP.n, pool.length)), i:0, answers:[], start:Date.now() };
-    SEL = null; EVAL = false;
+    if(!confirmReplaceIfSaved()) return;
+    const qs = shuffle(pool).slice(0, Math.min(SETUP.n, pool.length));
+    const label = (SETUP.mode === "simulado" ? "Simulado" : "Treino") + " · " + SETUP.materia + " (" + qs.length + ")";
+    SESS = { mode: SETUP.mode, label, simKey: null, qs, i:0, answers:[], start:Date.now() };
+    SEL = null; EVAL = false; elapsed = 0;
     countdown = SETUP.mode === "simulado";
     remaining = countdown ? Math.round(SESS.qs.length * 3.5 * 60) : 0;
-    show("quiz"); startTimer(); renderQ();
+    persistSess(true, true, false);
+    show("quiz"); startTimer(); renderQ(false);
   }
 
-  function renderQ(){
-    const q = SESS.qs[SESS.i]; SEL=null; EVAL=false;
+  function renderFeedback(q, sel, ok){
+    $("alts").querySelectorAll(".alt").forEach(b=>{ b.disabled=true; b.classList.remove("sel"); if(b.dataset.alt===q.correta)b.classList.add("ok"); else if(b.dataset.alt===sel)b.classList.add("no"); });
+    const fb=$("feedback"); let html='<div class="fb-head '+(ok?"ok":"no")+'">'+(ok?"✓ Correta":"✗ Incorreta — gabarito: "+q.correta)+'</div>';
+    if(q.comentarios){
+      ["A","B","C","D","E"].forEach(l=>{ const c=q.comentarios[l]||""; const cls=l===q.correta?"c":(l===sel?"w":""); const mk=l===q.correta?"✓":(l===sel?"✗":"·"); html+='<div class="fb-item '+cls+'"><span class="mk">'+mk+'</span><b>'+l+')</b> '+esc(c)+'</div>'; });
+    } else {
+      html+='<div class="fb-item"><span class="mk">·</span><b>Explicação detalhada:</b> ainda não disponível para esta questão. O resumo de <b>'+esc(q.materia)+'</b> fica na aba "Resumo".</div>';
+    }
+    if(q.pegadinha) html+='<div class="pegadinha"><b>Pegadinha:</b> '+esc(q.pegadinha)+'</div>';
+    html+='<div class="src">Fonte: '+esc(q.fonte)+'</div>';
+    fb.innerHTML=html; fb.classList.add("show");
+    const btn=$("actionBtn"); btn.disabled=false; btn.textContent = SESS.i===SESS.qs.length-1 ? "Ver resultado" : "Próxima";
+  }
+
+  function renderQ(restoring){
+    const q = SESS.qs[SESS.i];
+    if(!restoring){ SEL=null; EVAL=false; }
     $("qcount").textContent = (SESS.i+1)+" / "+SESS.qs.length;
     $("qprog").style.width = (SESS.i/SESS.qs.length*100)+"%";
     $("qtag").textContent = q.materia + (q.prova ? " · " + q.prova : "");
@@ -357,73 +517,104 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     $("alts").innerHTML = ["A","B","C","D","E"].map(l=>'<button class="alt" data-alt="'+l+'"><span class="let">'+l+'</span><span>'+esc(q.alternativas[l]||"")+'</span></button>').join("");
     $("alts").querySelectorAll(".alt").forEach(b=>b.addEventListener("click",()=>select(b.dataset.alt)));
     $("feedback").className="feedback"; $("feedback").innerHTML="";
-    const btn=$("actionBtn"); btn.disabled=true; btn.textContent = SESS.mode==="simulado" ? "Próxima" : "Confirmar";
+    const btn=$("actionBtn"); btn.disabled=true; btn.textContent = SESS.mode==="simulado" ? (SESS.i===SESS.qs.length-1 ? "Finalizar" : "Próxima") : "Confirmar";
+    if(restoring){
+      if(EVAL && SESS.mode !== "simulado"){
+        const ans = SESS.answers[SESS.i];
+        const chosen = SEL || (ans && ans.chosen) || null;
+        SEL = chosen;
+        renderFeedback(q, chosen, chosen === q.correta);
+      } else if(SEL){
+        $("alts").querySelectorAll(".alt").forEach(b=>b.classList.toggle("sel",b.dataset.alt===SEL));
+        btn.disabled=false;
+      }
+    }
   }
-  function select(l){ if(EVAL) return; SEL=l; $("alts").querySelectorAll(".alt").forEach(b=>b.classList.toggle("sel",b.dataset.alt===l)); $("actionBtn").disabled=false; }
+  function select(l){
+    if(EVAL) return;
+    SEL=l;
+    $("alts").querySelectorAll(".alt").forEach(b=>b.classList.toggle("sel",b.dataset.alt===l));
+    $("actionBtn").disabled=false;
+    persistSess(true, false, false);
+  }
   function evaluate(){
     const q=SESS.qs[SESS.i], ok=SEL===q.correta; EVAL=true;
-    SESS.answers.push({id:q.id, materia:q.materia, correct:ok, chosen:SEL});
-    $("alts").querySelectorAll(".alt").forEach(b=>{ b.disabled=true; b.classList.remove("sel"); if(b.dataset.alt===q.correta)b.classList.add("ok"); else if(b.dataset.alt===SEL)b.classList.add("no"); });
-    const fb=$("feedback"); let html='<div class="fb-head '+(ok?"ok":"no")+'">'+(ok?"✓ Correta":"✗ Incorreta — gabarito: "+q.correta)+'</div>';
-    if(q.comentarios){
-      ["A","B","C","D","E"].forEach(l=>{ const c=q.comentarios[l]||""; const cls=l===q.correta?"c":(l===SEL?"w":""); const mk=l===q.correta?"✓":(l===SEL?"✗":"·"); html+='<div class="fb-item '+cls+'"><span class="mk">'+mk+'</span><b>'+l+')</b> '+esc(c)+'</div>'; });
-    } else {
-      html+='<div class="fb-item"><span class="mk">·</span><b>Explicação detalhada:</b> ainda não disponível para esta questão. O resumo de <b>'+esc(q.materia)+'</b> fica na aba "Resumo &amp; plano".</div>';
-    }
-    if(q.pegadinha) html+='<div class="pegadinha"><b>Pegadinha:</b> '+esc(q.pegadinha)+'</div>';
-    html+='<div class="src">Fonte: '+esc(q.fonte)+'</div>';
-    fb.innerHTML=html; fb.classList.add("show");
-    const btn=$("actionBtn"); btn.disabled=false; btn.textContent = SESS.i===SESS.qs.length-1 ? "Ver resultado" : "Próxima";
+    SESS.answers[SESS.i] = {id:q.id, materia:q.materia, correct:ok, chosen:SEL};
+    renderFeedback(q, SEL, ok);
+    persistSess(true, true, false);
   }
   function advance(){
-    if(SESS.mode==="simulado"){ const q=SESS.qs[SESS.i]; SESS.answers.push({id:q.id, materia:q.materia, correct:SEL===q.correta, chosen:SEL}); }
+    if(SESS.mode==="simulado"){ const q=SESS.qs[SESS.i]; SESS.answers[SESS.i] = {id:q.id, materia:q.materia, correct:SEL===q.correta, chosen:SEL}; }
     if(SESS.i===SESS.qs.length-1){ finish(); return; }
-    SESS.i++; renderQ();
+    SESS.i++; SEL=null; EVAL=false;
+    persistSess(true, true, false);
+    renderQ(false);
   }
   function finish(){
     stopTimer();
     const now=Date.now();
-    SESS.answers.forEach(a=>DATA.history.push({...a, ts:now}));
+    const valid = SESS.answers.map((a,i)=>a ? {...a, idx:i} : null).filter(Boolean);
+    valid.forEach(a=>DATA.history.push({id:a.id, materia:a.materia, correct:a.correct, chosen:a.chosen, ts:now}));
     save();
     if(window.__treinoChanged) window.__treinoChanged();
-    const total=SESS.answers.length, acertos=SESS.answers.filter(a=>a.correct).length;
+    clearSavedSess(true);
+    const total=valid.length, acertos=valid.filter(a=>a.correct).length;
     let pontos=0, max=0;
-    SESS.answers.forEach((a,i)=>{ const q=SESS.qs[i]; const p=q.peso||0.3; max+=p; if(a.correct) pontos+=p; });
-    const pct=Math.round(acertos*100/total);
+    valid.forEach(a=>{ const q=SESS.qs[a.idx]; const p=(q&&q.peso)||0.3; max+=p; if(a.correct) pontos+=p; });
+    const pct = total ? Math.round(acertos*100/total) : 0;
     $("resPct").textContent=pct+"%";
     $("resMsg").textContent=acertos+" de "+total+" acertos · "+pontos.toFixed(2).replace(".",",")+" / "+max.toFixed(2).replace(".",",")+" pontos";
-    $("revList").innerHTML=SESS.answers.map((a,i)=>{
-      const q=SESS.qs[i];
+    $("revList").innerHTML=valid.map(a=>{
+      const q=SESS.qs[a.idx];
       let exp="";
       if(q.comentarios){
         const itens=["A","B","C","D","E"].map(l=>'<p><b>'+l+')</b> '+esc(q.comentarios[l]||"")+'</p>').join("");
         exp='<details class="revd"><summary>Ver explicação</summary>'+itens+(q.pegadinha?'<div class="pegadinha"><b>Pegadinha:</b> '+esc(q.pegadinha)+'</div>':"")+'</details>';
       }
-      return '<div class="rev"><div class="h"><span class="badge '+(a.correct?"ok":"no")+'">'+(a.correct?"✓":"✗")+'</span>Q'+(i+1)+' · '+esc(q.materia)+'</div>'+
+      return '<div class="rev"><div class="h"><span class="badge '+(a.correct?"ok":"no")+'">'+(a.correct?"✓":"✗")+'</span>Q'+(a.idx+1)+' · '+esc(q.materia)+'</div>'+
         '<p><b>'+esc(q.enunciado.length>160?q.enunciado.slice(0,160)+"...":q.enunciado)+'</b></p>'+
         '<p>Sua resposta: <b>'+(a.chosen||"—")+'</b> · Correta: <b>'+q.correta+'</b></p>'+exp+
         '<p>Fonte: '+esc(q.fonte)+'</p></div>';
     }).join("");
+    SESS = null;
     show("result");
   }
   function updateTimer(){
     if(!countdown) return;
-    const m=Math.floor(Math.max(0,remaining)/60), s=Math.max(0,remaining)%60;
-    const el=$("timer"); el.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+    const el=$("timer"); el.textContent=fmtSec(remaining);
     el.classList.toggle("low", remaining <= 300);
   }
   function startTimer(){
     stopTimer();
     if(countdown){
       updateTimer();
-      TIMER=setInterval(()=>{ remaining--; updateTimer(); if(remaining<=0){ stopTimer(); finish(); } },1000);
+      TIMER=setInterval(()=>{
+        remaining--; updateTimer();
+        if(remaining % 5 === 0) persistSess(true, false, false);
+        if(remaining<=0){ stopTimer(); finish(); }
+      },1000);
     } else {
-      const t0=Date.now();
-      const tick=()=>{ const s=Math.floor((Date.now()-t0)/1000); $("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
-      tick(); TIMER=setInterval(tick,1000);
+      $("timer").classList.remove("low");
+      $("timer").textContent = fmtSec(elapsed);
+      TIMER=setInterval(()=>{
+        elapsed++;
+        $("timer").textContent = fmtSec(elapsed);
+        if(elapsed % 5 === 0) persistSess(true, false, false);
+      },1000);
     }
   }
   function stopTimer(){ if(TIMER){ clearInterval(TIMER); TIMER=null; } }
+
+  function saveOnLeave(){
+    if(SESS && $("quiz").classList.contains("active")){
+      persistSess(true, false, false);
+    }
+  }
+  window.addEventListener("pagehide", saveOnLeave);
+  window.addEventListener("beforeunload", saveOnLeave);
+  document.addEventListener("visibilitychange", () => {
+    if(document.visibilityState === "hidden" && SESS && $("quiz").classList.contains("active")) persistSess(true, true, true);
+  });
 
   document.addEventListener("click",(e)=>{
     const el=e.target.closest("[data-mat],[data-mode],[data-n]"); if(!el) return;
@@ -433,16 +624,32 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   });
   $("startBtn").addEventListener("click",start);
   $("actionBtn").addEventListener("click",()=>{ if(SESS.mode!=="simulado" && !EVAL){ evaluate(); } else { advance(); } });
-  $("quitBtn").addEventListener("click",()=>{ if(confirm("Sair do treino?")){ SESS=null; show("home"); } });
+  $("quitBtn").addEventListener("click",()=>{
+    stopTimer();
+    persistSess(false, true, true);
+    SESS = null;
+    show("home");
+  });
+  $("resumeBtn").addEventListener("click",()=>{
+    const saved = loadSavedSess();
+    if(!saved || !restoreSession(saved)) renderResumeCard();
+  });
+  $("discardBtn").addEventListener("click",()=>{
+    if(confirm("Descartar o progresso salvo deste treino/simulado?")){ clearSavedSess(true); }
+  });
   $("againBtn").addEventListener("click",()=>show("home"));
 
-  window.__startSimulado = function(ids, min){
+  window.__startSimulado = function(ids, min, simKey, titulo){
     const alvo = Array.isArray(ids) ? ids : [];
-    const pool = alvo.map(id => BANCO.find(q => q.id === id)).filter(Boolean);
+    const byId = new Map(BANCO.map(q => [String(q.id), q]));
+    const pool = alvo.map(id => byId.get(String(id))).filter(Boolean);
     if(!pool.length){ alert("Simulado sem questões disponíveis."); return; }
-    SESS = { mode: "simulado", qs: pool, i: 0, answers: [], start: Date.now() };
-    SEL = null; EVAL = false; countdown = true; remaining = Math.round((min || 70) * 60);
-    show("quiz"); startTimer(); renderQ();
+    if(!confirmReplaceIfSaved()) return;
+    const label = (simKey ? simKey + " · " : "Simulado · ") + (titulo || (pool.length + " questões"));
+    SESS = { mode: "simulado", label, simKey: simKey || null, qs: pool, i: 0, answers: [], start: Date.now() };
+    SEL = null; EVAL = false; elapsed = 0; countdown = true; remaining = Math.round((min || 70) * 60);
+    persistSess(true, true, false);
+    show("quiz"); startTimer(); renderQ(false);
   };
 
   window.__startTreino = function(bank){
@@ -453,6 +660,10 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     }catch(e){}
     renderHome();
     document.querySelectorAll("#modeChips .chip").forEach(c => c.classList.toggle("sel", c.dataset.mode === SETUP.mode));
+    const saved = loadSavedSess();
+    if(saved && saved.active){
+      restoreSession(saved);
+    }
   };
 })();
 </script>
@@ -634,7 +845,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     const b = e.target.closest("[data-sim]");
     if(!b) return;
     const s = SIMULADOS[b.dataset.sim];
-    if(s && window.__startSimulado) window.__startSimulado(s.ids, s.min);
+    if(s && window.__startSimulado) window.__startSimulado(s.ids, s.min, b.dataset.sim, s.titulo);
   });
 
   document.addEventListener("click", function(e){
@@ -649,6 +860,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   renderPlan();
   renderResumos();
   renderSims();
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
 })();
 </script>
 </body>
