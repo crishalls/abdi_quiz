@@ -33,6 +33,12 @@ h1{font-size:18px;font-weight:800}.sub{font-size:11px;color:var(--muted);margin-
 .progress{height:6px;background:#1c2740;border-radius:99px;overflow:hidden;margin-bottom:14px}
 .progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#34d399);transition:width .3s}
 .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--ok);background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);padding:4px 9px;border-radius:99px;margin-bottom:10px}
+.qapoio{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;margin:0 0 12px;overflow:hidden}
+.qapoio>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:11.5px;font-weight:800;color:#93c5fd;text-transform:uppercase;letter-spacing:.6px}
+.qapoio>summary::-webkit-details-marker{display:none}
+.qapoio>summary:before{content:"▸ "}
+.qapoio[open]>summary:before{content:"▾ "}
+.qapoio-body{padding:0 12px 11px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;color:var(--txt);white-space:pre;overflow:auto;max-height:280px;-webkit-overflow-scrolling:touch}
 .qtext{font-size:15.5px;line-height:1.5;font-weight:600;margin-bottom:16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .alts{display:flex;flex-direction:column;gap:9px}
 .alt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:13.5px;line-height:1.42;color:var(--txt);cursor:pointer}
@@ -219,6 +225,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
       <div class="qtop"><span class="qcount" id="qcount">1 / 10</span><span class="timer" id="timer">00:00</span></div>
       <div class="progress"><i id="qprog"></i></div>
       <span class="tag" id="qtag">Matéria</span>
+      <details class="qapoio" id="qapoio" style="display:none" open><summary>Texto de apoio</summary><div class="qapoio-body" id="qapoioBody"></div></details>
       <div class="qtext" id="qtext"></div>
       <div class="qimgs" id="qimgs" style="display:none"></div>
       <div class="alts" id="alts"></div>
@@ -265,7 +272,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     </section>
   </main>
 
-  <footer>Questões FGV (uso pessoal) · banco e histórico privados no Firestore · v20<br>Acesso somente com login</footer>
+  <footer>Questões FGV (uso pessoal) · banco e histórico privados no Firestore · v21<br>Acesso somente com login</footer>
 </div>
 
 
@@ -675,6 +682,17 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
     $("qcount").textContent = (SESS.i+1)+" / "+SESS.qs.length;
     $("qprog").style.width = (SESS.i/SESS.qs.length*100)+"%";
     $("qtag").textContent = q.materia + (q.prova ? " · " + q.prova : "");
+    const qa = $("qapoio"), qab = $("qapoioBody");
+    if(qa && qab){
+      if(q.apoio && String(q.apoio).trim()){
+        qab.textContent = q.apoio;
+        qa.open = true;
+        qa.style.display = "block";
+      } else {
+        qab.textContent = "";
+        qa.style.display = "none";
+      }
+    }
     $("qtext").textContent = q.enunciado;
     const qi = $("qimgs");
     if(qi){
@@ -741,6 +759,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
         const itens = ["A","B","C","D","E"].map(l=>'<p><b>'+l+')</b> '+esc(q.comentarios[l]||"")+'</p>').join("");
         exp = '<details class="revd"><summary>Ver explicação</summary>'+itens+(q.pegadinha?'<div class="pegadinha"><b>Pegadinha:</b> '+esc(q.pegadinha)+'</div>':"")+'</details>';
       }
+      const apoHtml = (q.apoio && String(q.apoio).trim()) ? '<details class="revd"><summary>Ver texto de apoio</summary><pre style="white-space:pre;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45;color:var(--txt);margin:6px 0 0">'+esc(q.apoio)+'</pre></details>' : "";
       const imgsHtml = (Array.isArray(q.imagens) && q.imagens.length) ? '<div class="qimgs" style="margin:8px 0">'+q.imagens.map((u,idx)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="Imagem '+(idx+1)+'" loading="lazy" referrerpolicy="no-referrer" style="max-height:220px"></a>').join("")+'</div>' : "";
       return '<div class="rev"><div class="h"><span class="badge '+(a.correct?"ok":"no")+'">'+(a.correct?"✓":"✗")+'</span>Q'+(i+1)+' · '+esc(q.materia)+'</div>'+
         '<p style="white-space:pre-wrap"><b>'+esc(q.enunciado.length>220?q.enunciado.slice(0,220)+"...":q.enunciado)+'</b></p>'+imgsHtml+
@@ -913,7 +932,7 @@ footer{text-align:center;color:var(--dim);font-size:10.5px;padding:24px 10px 0;l
   const $ = id => document.getElementById(id);
   const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  const SIMULADOS = {"S1":{"titulo":"Específicas 20 — perfil do edital","min":70,"ids":["2683013","4009800","5313813","4016914","4018008","4023738","4009794","2687848","4016896","4029968","2682996","2683027","4009814","2687790","2683033","4009795","4009971","4016895","4030063","4016978"]},"S2":{"titulo":"Completo 60 — igual à prova","min":210,"ids":["2683013","4009800","5313813","4016914","4018008","4023738","4009794","2687848","4016896","4029968","2682996","2683027","4009814","2687790","2683033","4009795","4009971","4016895","4030063","4016978","TI-INST-001","TI-INST-002","TI-INST-003","TI-INST-004","TI-INST-005","TI-INST-006","TI-INST-007","TI-INST-008","TI-INST-009","TI-INST-010","TI-INST-011","TI-INST-012","TI-INST-013","TI-INST-014","TI-INST-015","TI-INST-016","TI-INST-017","TI-INST-018","TI-INST-019","TI-INST-020","2682980","2683022","4029756","4032327","4048177","2267495","2320471","2711303","4009834","2227541","4032316","2320465","2255808","2713485","SIM-INFO-01","SIM-INFO-02","SIM-INFO-03","SIM-INFO-04","SIM-INFO-05","SIM-INFO-06"]},"S3":{"titulo":"Específicas 20 — 2ª rodada","min":70,"ids":["2683013","4009800","5313813","4016914","4018008","4023738","4009794","2687848","4016896","4029968","2682996","2683027","4009814","2687790","2683033","4009795","4009971","4016895","4030063","4016978"]},"S4":{"titulo":"Reta final — 30 questões fracas","min":105,"ids":["4016978","4017998","2522528","2695759","2697028","2711009","2370906","TI-AG-001","4009794","2687848","4016896","4029968","2697017","2697027","2233902","4048116","2682996","2683027","4009814","2687790","4018002","2597535","2224351","2224833","2683033","4009795","4009971","4016903","2526764","2525135"]}};
+  const SIMULADOS = {"S1":{"titulo":"Específicas 20 — perfil do edital","min":70,"ids":["2683013","4009800","5313813","4016914","4018008","4023738","4009794","2687848","4016896","4029968","2682996","2683027","4009814","2687790","2683033","4009795","4009971","4016895","4030063","4016978"]},"S2":{"titulo":"Completo 60 — igual à prova","min":210,"ids":["2683013","4009800","5313813","4016914","4018008","4023738","4009794","2687848","4016896","4029968","2682996","2683027","4009814","2687790","2683033","4009795","4009971","4016895","4030063","4016978","TI-INST-001","TI-INST-002","TI-INST-003","TI-INST-004","TI-INST-005","TI-INST-006","TI-INST-007","TI-INST-008","TI-INST-009","TI-INST-010","TI-INST-011","TI-INST-012","TI-INST-013","TI-INST-014","TI-INST-015","TI-INST-016","TI-INST-017","TI-INST-018","TI-INST-019","TI-INST-020","2682980","2683022","4029756","4032327","4048177","4032331","4009845","2711303","4009834","2227541","4032316","2320465","2255808","2713485","SIM-INFO-01","SIM-INFO-02","SIM-INFO-03","SIM-INFO-04","SIM-INFO-05","SIM-INFO-06"]},"S3":{"titulo":"Específicas 20 — 2ª rodada","min":70,"ids":["2683013","4009800","5313813","4016914","4018008","4023738","4009794","2687848","4016896","4029968","2682996","2683027","4009814","2687790","2683033","4009795","4009971","4016895","4030063","4016978"]},"S4":{"titulo":"Reta final — 30 questões fracas","min":105,"ids":["4016978","4017998","2522528","2695759","2697028","2711009","2370906","TI-AG-001","4009794","2687848","4016896","4029968","2697017","2697027","2233902","4048116","2682996","2683027","4009814","2687790","4018002","2597535","2224351","2224833","2683033","4009795","4009971","4016903","2526764","2525135"]}};
 
   const PLANO = {
     "12-13": { foco:"Ágil: Scrum, Kanban, histórias, backlog e critérios de aceite",
